@@ -1,0 +1,936 @@
+\documentclass[11pt,a4paper]{report}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{setspace}
+
+\graphicspath{{./}{../docs/Diagrams/}{../docs/}{../assets/}}
+
+% ---------- Colors ----------
+\definecolor{rosePrimary}{HTML}{E11D48}
+\definecolor{blueAccent}{HTML}{2563EB}
+\definecolor{slateDark}{HTML}{0F172A}
+\definecolor{tealbox}{HTML}{99F6E4}
+\definecolor{redbox}{HTML}{FECACA}
+\definecolor{greenbox}{HTML}{BBF7D0}
+\definecolor{bluebox}{HTML}{BFDBFE}
+\definecolor{pinkbox}{HTML}{FBCFE8}
+\definecolor{orangebox}{HTML}{FED7AA}
+\definecolor{purplebox}{HTML}{E9D5FF}
+\definecolor{yellowbox}{HTML}{FEF08A}
+\definecolor{greybox}{HTML}{E5E7EB}
+
+% ---------- Hyperref ----------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blueAccent,
+    citecolor=rosePrimary,
+    urlcolor=blueAccent,
+    pdftitle={CampusConnect: Final Project Report (Phases 0--10)},
+    pdfauthor={Prakhar Saxena, Aayushmaan Singh Meyan, Divyansh Jasrotia}
+}
+
+% ---------- Headers/Footers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{UCS503 -- Software Engineering Project}
+\fancyhead[R]{CampusConnect Final Report (Phases 0--10)}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---------- Listings style ----------
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    backgroundcolor=\color{greybox!30},
+    keywordstyle=\color{blueAccent}\bfseries,
+    commentstyle=\color{gray}
+}
+
+% ---------- TikZ helper for flow boxes ----------
+\tikzset{
+  flowbox/.style={
+    rectangle, rounded corners=2pt, draw=black!60, thick,
+    minimum height=1.1cm, text width=2.9cm, align=center,
+    font=\small\bfseries, fill=#1
+  },
+  flowbox/.default=greybox,
+  flowarrow/.style={-{Stealth[length=2.5mm]}, thick}
+}
+
+\begin{document}
+
+% =====================================================
+% TITLE PAGE
+% =====================================================
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+{\large UCS503 -- Software Engineering Project}\\[2pt]
+{\large Academic Year 2026--2027}\\[1.4cm]
+
+{\Huge\bfseries CampusConnect: A}\\[4pt]
+{\Huge\bfseries Closed-Community Social \&}\\[4pt]
+{\Huge\bfseries Academic Networking Platform}\\[0.9cm]
+
+{\large\itshape Comprehensive Final Project Report Across Phases 0 Through 10 (Deliverables 1--8):\\
+Authentication, Profiles, Social Network, Academic Groups, Course Materials, Schedule Board,\\
+Real-Time Messaging, Admin Control Panel, Agentic AI Moderation, and Production Readiness}\\[1.8cm]
+
+{\large Submitted by:}\\[8pt]
+\begin{tabular}{@{}l@{}}
+1024240019 \quad Prakhar Saxena \quad (\texttt{psaxena\_be24@thapar.edu})\\
+1024240142 \quad Aayushmaan Singh Meyan \quad (\texttt{ameyan\_be24@thapar.edu})\\
+1024240008 \quad Divyansh Jasrotia \quad (\texttt{djasrotia\_be24@thapar.edu})
+\end{tabular}\\[8pt]
+{B.E. Third Year, Computer Science \& Engineering}\\[1.2cm]
+
+{\large Submitted to:}\\[6pt]
+{\large Dr. Jeelani Asif}\\
+{Department of Computer Science and Engineering}\\[1.4cm]
+
+\vfill
+{\bfseries End-Semester Final Project Report (Phases 0 Through 10 -- Complete System Delivery)}\\[10pt]
+Computer Science and Engineering Department\\
+Thapar Institute of Engineering and Technology, Patiala\\[4pt]
+November 2026
+\end{titlepage}
+
+% =====================================================
+% FRONT MATTER
+% =====================================================
+\pagenumbering{roman}
+\begingroup
+\setlength{\parskip}{0pt}
+\linespread{0.95}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================
+% CHAPTER 1 -- INTRODUCTION
+% =====================================================
+\chapter{Introduction}
+
+\section{Background and Context}
+
+In higher education institutions, digital communication forms the operational backbone for academic collaboration, administrative governance, and student community life. However, modern educational campuses experience severe digital fragmentation. Critical university communications are currently dispersed across unmanaged, ad-hoc third-party platforms:
+
+\begin{itemize}
+    \item \textbf{Instant Messaging Noise:} Unofficial WhatsApp and Telegram groups overflow with non-academic chat, resulting in missed assignment deadlines, lost lecture schedules, and unindexed study materials.
+    \item \textbf{Commercial Social Feeds:} Public social networks (Instagram, LinkedIn, Reddit) are engineered for engagement monetization rather than focused pedagogy, leaving institutional announcements buried under algorithmically recommended media.
+    \item \textbf{Scattered Storage Silos:} Course notes and lab manuals are shared via unorganized cloud folders or ephemeral messaging attachments that lack relational indexing to subjects and batches.
+    \item \textbf{Absence of Verified Trust Boundaries:} Public messaging tools possess zero native integration with institutional identity providers, permitting unverified outsiders to infiltrate student batches without administrative visibility.
+\end{itemize}
+
+CampusConnect addresses this systemic breakdown by delivering a unified, closed-community social and academic networking platform tailored specifically for higher education institutions. By coupling role-aware access controls with real-time academic utility, persistent WebSocket communication, and an agentic AI content safety layer, CampusConnect establishes a secure, private digital campus perimeter.
+
+\section{Problem Statement}
+
+Contemporary educational institutions face four structural engineering and governance challenges:
+
+\begin{enumerate}
+    \item \textbf{Identity and Perimeter Decay:} Public platforms cannot enforce institutional enrollment boundaries. Anyone possessing a link can join student groups, compromising student privacy and academic integrity.
+    \item \textbf{Academic Resource and Schedule Dissipation:} Syllabi, lecture notes, lab manuals, and assessment calendars lack relational indexing to academic subjects, batches, and instructors.
+    \item \textbf{Unmoderated Digital Spaces:} Institutions bear ethical and regulatory obligations to provide safe, harassment-free environments. Existing chat platforms lack automated, policy-aware content safety engines to intercept vulgarity, hate speech, harassment, and academic dishonesty prior to dissemination.
+    \item \textbf{Fractured Role Separation:} Traditional learning management systems (LMS) provide formal grading but lack social peer-to-peer engagement and real-time chat, while social networks lack teacher-student role permissions and verified administrative governance.
+\end{enumerate}
+
+\section{Project Objectives}
+
+The SMART (Specific, Measurable, Achievable, Relevant, Time-Bound) objectives established across the complete CampusConnect lifecycle spanning Phases 0 through 10 (Deliverables 1 through 8) are:
+
+\begin{enumerate}
+    \item \textbf{Perimeterized Authentication \& RBAC (Phase 3 / Deliverable 1):} Implement a secure NextAuth.js credential and invite-token verification engine supporting Role-Based Access Control (\texttt{STUDENT}, \texttt{TEACHER}, \texttt{ADMIN}), bcrypt hashing (cost 12), and atomic single/multi-use invite token consumption.
+    \item \textbf{User Profiles \& Bidirectional Social Graph (Phase 4 / Deliverable 2):} Construct high-density user profiles with verified role badges, a canonical bidirectional friendship graph (\texttt{userAId < userBId}) with department/batch peer recommendations, and a paginated social feed with atomic like toggles and threaded comments.
+    \item \textbf{Academic Groups \& Course Materials Hub (Phase 5 / Deliverable 3):} Deploy an academic grouping engine (\texttt{SUBJECT}, \texttt{BATCH}, \texttt{LAB}, \texttt{CLUB}) coupled with a Cloudinary-backed course materials hub featuring virtual folder taxonomy, search filtering, and in-browser PDF previews.
+    \item \textbf{Unified Academic Schedule Board (Phase 6 / Deliverable 4):} Deliver Month, Week, and Agenda calendar views unifying private student reminders and faculty-scheduled group events (\texttt{LECTURE}, \texttt{EXAM}, \texttt{ASSIGNMENT}, \texttt{REMINDER}, \texttt{OTHER}) with automated member notifications.
+    \item \textbf{Real-Time Communication \& Notifications (Phase 7 / Deliverable 5):} Co-host a custom HTTP and Socket.io server (\texttt{code/server.ts}) enabling low-latency 1-on-1 direct messaging, typing presence indicators, read receipts, and an interactive header notification bell.
+    \item \textbf{Admin Control Panel \& Institutional Governance (Phase 8 / Deliverable 6):} Provide a dedicated administrative console (\texttt{/admin}) with live platform KPIs, debounced user management with self-lockout protection, moderation queue resolution, and singleton platform policy settings (\texttt{SystemSetting}).
+    \item \textbf{Dynamic Agentic AI Content Safety Pipeline (Phase 9 / Deliverable 7):} Integrate Google Gemini 2.5 Flash moderation into post and comment submission flows with runtime sensitivity tiers (\texttt{STRICT}, \texttt{MODERATE}, \texttt{LENIENT}), deterministic regex fallback rules, pre-commit quarantine, parallel admin alert fan-out, and 24-hour rolling telemetry.
+    \item \textbf{Production Polish, CI/CD \& Documentation (Phase 10 / Deliverable 8):} Harden responsive layouts across mobile (\texttt{375px}), tablet (\texttt{768px}), and desktop (\texttt{1280px}), add loading skeletons and error boundaries, automate GitHub Actions CI (\texttt{.github/workflows/ci.yml}), and document production hosting (\texttt{code/DEPLOYMENT.md}).
+\end{enumerate}
+
+\section{Scope and Community Boundaries}
+
+CampusConnect enforces a strict closed-community perimeter scoped to an institutional deployment. Within this perimeter, the system models three distinct user roles:
+
+\begin{itemize}
+    \item \textbf{Student (\texttt{STUDENT}):} Authorized to join open academic groups, upload and download course materials within joined groups, contribute to community and group feeds, connect via friend graphs, maintain private personal tasks on the schedule board, and exchange real-time 1-on-1 direct messages.
+    \item \textbf{Teacher (\texttt{TEACHER}):} Possesses all Student privileges plus elevated authority to create academic groups (\texttt{POST /api/groups}), manage group member roles, publish official group lectures/exams/assignments to group calendars, and moderate group-scoped discussions and materials.
+    \item \textbf{Admin (\texttt{ADMIN}):} Possesses full institutional governance authority over the \texttt{/admin} control suite, including platform KPI telemetry, user role assignment and suspension (with self-lockout protection), invite token issuance and revocation, join policy and domain whitelist configuration, AI moderation sensitivity controls, and flagged content queue resolution.
+\end{itemize}
+
+% =====================================================
+% CHAPTER 2 -- METHODOLOGY AND SYSTEM ARCHITECTURE
+% =====================================================
+\chapter{Methodology and System Architecture}
+
+\section{Software Engineering Methodology}
+
+CampusConnect was engineered utilizing an \textbf{Agile Scrum Framework} structured around weekly iterative sprint increments across five development weeks (and ten implementation phases from August 17, 2026 to November 29, 2026). This methodology prioritized the \emph{Fast Feedback Heuristic}---delivering testable, end-to-end verified software slices at the close of each phase while maintaining continuous TypeScript, ESLint, and Next.js build validation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 0.9cm]
+\node[flowbox=tealbox] (plan)  {Sprint Planning\\\& Spec};
+\node[flowbox=tealbox, right=of plan] (tdd) {Prisma Schema\\\& API Design};
+\node[flowbox=tealbox, right=of tdd] (ui) {UI/UX Component\\Assembly};
+
+\node[flowbox=greenbox, below=1.6cm of plan] (retro) {Sprint Journal\\\& Backlog};
+\node[flowbox=greenbox, right=of retro] (stage) {Phase Verification\\Scripts};
+\node[flowbox=greenbox, right=of stage] (ci) {Automated CI/CD\\Lint \& Build};
+
+\draw[flowarrow] (plan) -- (tdd);
+\draw[flowarrow] (tdd) -- (ui);
+\draw[flowarrow] (ui.south) -- (ci.north);
+\draw[flowarrow] (ci) -- (stage);
+\draw[flowarrow] (stage) -- (retro);
+\draw[flowarrow] (retro.north) -- (plan.south);
+
+\node[fill=white, draw=black!40, rounded corners=2pt, font=\scriptsize, align=center]
+  at ($(plan.south east)!0.5!(stage.north west)$) {Iterative Sprint Cadence (Phases 0--10)};
+\end{tikzpicture}
+\caption{Iterative Agile Sprint Lifecycle for CampusConnect}
+\label{fig:sprint-lifecycle}
+\end{figure}
+
+Development progressed across eleven structured phases (Phases 0 through 10) covering all eight project deliverables:
+
+\begin{itemize}
+    \item \textbf{Phase 0 (Project Scaffold -- Aug 17--28, 2026):} Monorepo setup inside \texttt{code/}, Next.js 16.3.4 App Router scaffolding with React 19.2.8, Tailwind CSS v4 design tokens (\texttt{Nunito} and \texttt{DM Sans}), and PostgreSQL/Prisma 7 configuration.
+    \item \textbf{Phase 1 (Database Schema \& Migrations -- Aug 28--Sep 1, 2026):} Relational schema formulation in \texttt{prisma/schema.prisma}, Neon Cloud PostgreSQL migration execution (\texttt{20260906145538\_init}), and deterministic database seeding (\texttt{prisma/seed.ts}).
+    \item \textbf{Phase 2 (Core Library Infrastructure -- Sep 1--6, 2026):} Global \texttt{PrismaClient} singleton, NextAuth credentials and JWT/session callbacks, Cloudinary streaming helper, Gemini AI moderation client, Socket.io client singleton, and edge route guards.
+    \item \textbf{Phase 3 (Deliverable 1 -- Authentication \& User System, Sep 10--11, 2026):} NextAuth catch-all route handler, Zod-validated registration API, branded auth UI pages, \texttt{Providers} wrapper, and atomic \texttt{InviteToken} onboarding (\texttt{20260913154132\_add\_invite\_token}).
+    \item \textbf{Phase 4 (Deliverable 2 -- User Profiles \& Social Network, Sep 12--13, 2026):} Responsive dashboard shell, profile pages with Cloudinary avatar uploads, canonical bidirectional friend graph, peer suggestions, and AI-moderated community feed.
+    \item \textbf{Phase 5 (Deliverable 3 -- Academic Groups \& Course Materials Hub, Sep 14, 2026):} Multi-role academic groups (\texttt{SUBJECT}, \texttt{BATCH}, \texttt{LAB}, \texttt{CLUB}), roster management, folder-indexed course material uploads, and in-browser PDF preview modal.
+    \item \textbf{Phase 6 (Deliverable 4 -- Schedule Board, Oct 4--6, 2026):} Month/Week/Agenda calendar views, personal private reminders vs.\ faculty-scheduled group events, padded UTC query windows, and automated \texttt{NEW\_EVENT} notifications.
+    \item \textbf{Phase 7 (Deliverable 5 -- Real-Time Communication, Oct 7--10, 2026):} Co-hosted HTTP and Socket.io server (\texttt{code/server.ts}), 1-on-1 direct messaging APIs, \texttt{Map}-aggregated conversation inbox, typing indicators, and header \texttt{NotificationDropdown}.
+    \item \textbf{Phase 8 (Deliverable 6 -- Admin Control Panel, Oct 10--25, 2026):} \texttt{SystemSetting} governance model, \texttt{/admin} overview KPIs, \texttt{UserTable} directory with self-lockout protection, moderation report triage, and \texttt{src/proxy.ts} admin enforcement.
+    \item \textbf{Phase 9 (Deliverable 7 -- Agentic AI Content Moderation, Oct 26--29, 2026):} Dynamic \texttt{STRICT}/\texttt{MODERATE}/\texttt{LENIENT} sensitivity prompting, pre-commit post/comment quarantine, \texttt{Promise.allSettled} admin alert fan-out, and 24-hour rolling telemetry.
+    \item \textbf{Phase 10 (Deliverable 8 -- Polish, CI/CD \& Production Readiness, Nov 19--29, 2026):} Cross-breakpoint responsive audit (\texttt{375px}/\texttt{768px}/\texttt{1280px}), slide-over mobile drawer, shared \texttt{GroupSubNav}, skeleton loaders and App Router error boundaries, \texttt{server.ts} Webpack parity fix, GitHub Actions CI (\texttt{.github/workflows/ci.yml}), \texttt{code/DEPLOYMENT.md}, and documentation updates.
+\end{itemize}
+
+\section{System Architecture}
+
+CampusConnect employs a decoupled, enterprise-grade \textbf{Three-Tier Architecture} integrating a reactive Next.js 16 Presentation Layer, an Edge Security Guard (\texttt{src/proxy.ts}), a unified Application and Socket.io Service Tier (\texttt{code/server.ts}), an Agentic AI Safety Engine, and a Serverless Persistence Tier. Figure~\ref{fig:architecture} illustrates the complete production architecture.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+% Tier 1: Presentation Layer
+\node[flowbox=bluebox, text width=12cm, minimum height=1.2cm] (pres) at (0, 0)
+  {\textbf{Presentation Layer: Responsive Client Portal}\\[2pt]
+   \footnotesize Next.js 16.3.4 App Router $\bullet$ React 19.2.8 $\bullet$ Tailwind CSS v4 Tokens $\bullet$ Radix UI \& Lucide};
+
+% Tier 2: Edge Routing & Security Gateway
+\node[flowbox=redbox, text width=12cm, minimum height=1.2cm] (edge) at (0, -1.8)
+  {\textbf{Edge Routing \& Security Gateway}\\[2pt]
+   \footnotesize Route Guard (\texttt{src/proxy.ts}) $\bullet$ NextAuth Session JWT Guard $\bullet$ RBAC Role Interceptor};
+
+% Service Modules
+\node[flowbox=tealbox, text width=3.4cm, minimum height=1.5cm] (auth) at (-4.1, -3.9)
+  {\textbf{Auth \& Admin Service}\\[2pt] \footnotesize Bcrypt $\bullet$ Invites $\bullet$ Policies};
+
+\node[flowbox=pinkbox, text width=3.4cm, minimum height=1.5cm] (social) at (0, -3.9)
+  {\textbf{Social, Groups \& Schedule}\\[2pt] \footnotesize Feed $\bullet$ Friends $\bullet$ Materials $\bullet$ Events};
+
+\node[flowbox=orangebox, text width=3.4cm, minimum height=1.5cm] (ai) at (4.1, -3.9)
+  {\textbf{Agentic AI Safety Engine}\\[2pt] \footnotesize Gemini 2.5 Flash $\bullet$ Regex Rules};
+
+% RTC Bridge (Socket.io)
+\node[flowbox=purplebox, text width=6.4cm, minimum height=1.3cm] (rtc) at (0, -6.0)
+  {\textbf{Real-Time Communication Bridge (\texttt{code/server.ts})}\\[2pt]
+   \footnotesize Co-hosted HTTP + Socket.io $\bullet$ 1-on-1 Direct Chat $\bullet$ Typing \& Alerts};
+
+% Tier 3: Persistence Layer
+\node[flowbox=greenbox, text width=12cm, minimum height=1.2cm] (persist) at (0, -8.1)
+  {\textbf{Persistence \& Cloud Storage Layer}\\[2pt]
+   \footnotesize Neon Cloud PostgreSQL (18 Models, 7 Enums) $\bullet$ Prisma 7 (\texttt{@prisma/adapter-pg}) $\bullet$ Cloudinary CDN};
+
+% Connectors
+\draw[flowarrow] (pres) -- node[right,font=\scriptsize]{[1] HTTPS Navigation / User Action} (edge);
+\draw[flowarrow] (edge.south -| auth.north) -- node[left=1pt,font=\scriptsize]{[2a] Identity \& Governance} (auth.north);
+\draw[flowarrow] (edge.south) -- node[right=1pt,font=\scriptsize]{[2b] 39 API Routes} (social.north);
+\draw[flowarrow] (edge.south -| ai.north) -- node[right=1pt,font=\scriptsize]{[2c] Safety Scan} (ai.north);
+
+\draw[flowarrow] (social.south) -- node[right=2pt,font=\scriptsize]{[3] WebSocket Multiplexing} (rtc.north);
+\draw[flowarrow] (rtc.south) -- node[right=2pt,font=\scriptsize]{[4] Relational CRUD \& Sync} (persist.north);
+
+\draw[flowarrow] (auth.south) -- node[left=3pt,font=\scriptsize,align=right]{Users / Invites\\SystemSetting} (persist.north -| auth.south);
+\draw[flowarrow] (ai.south) -- node[right=3pt,font=\scriptsize,align=left]{ModerationReports\\\& Admin Alerts} (persist.north -| ai.south);
+\end{tikzpicture}
+\caption{CampusConnect Three-Tier Enterprise System Architecture}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Architectural Components}
+
+\begin{enumerate}
+    \item \textbf{Presentation Tier:} Built with the Next.js 16.3.4 App Router and React 19.2.8 across 20 page routes and 29 modular components. Visual styling uses Tailwind CSS v4 with CSS custom property tokens in \texttt{src/app/globals.css}, paired with Nunito headings, DM Sans body typography, Radix UI accessible primitives, and synchronized Obsidian Dark/Light theming.
+    \item \textbf{Edge Routing \& Security Gateway (\texttt{src/proxy.ts}):} Executes NextAuth \texttt{withAuth} middleware checks against JWT session claims before protected dashboard pages render, redirecting unauthenticated visitors to \texttt{/login} and restricting \texttt{/admin/*} routes strictly to \texttt{ADMIN} users (redirecting non-admins to \texttt{/feed}).
+    \item \textbf{Application, Real-Time \& AI Service Tier:} Encapsulates 39 Next.js REST Route Handlers validated with Zod schemas alongside \texttt{code/server.ts}, which multiplexes standard HTTP traffic and persistent Socket.io WebSocket rooms (\texttt{user:\$\{userId\}} and \texttt{chat:\$\{roomId\}}) on a single port, plus \texttt{src/lib/gemini.ts} for automated safety classification.
+    \item \textbf{Data Infrastructure Tier:} Uses Neon Serverless PostgreSQL (Singapore region \texttt{ap-southeast-1}) accessed through Prisma 7 (\texttt{@prisma/adapter-pg} + \texttt{pg} connection pool). Binary assets (avatars, post media, and course PDFs) are stored and delivered globally via Cloudinary CDN.
+\end{enumerate}
+
+\section{Data Modeling and Relational Schema}
+
+The persistence layer adheres to Third Normal Form (3NF) and is defined declaratively in \texttt{code/prisma/schema.prisma}. Across Phases 1 through 8, the schema evolved from 14 core entities to \textbf{18 relational models} and \textbf{7 domain enumerations} (\texttt{Role}, \texttt{GroupType}, \texttt{GroupMemberRole}, \texttt{EventType}, \texttt{FriendRequestStatus}, \texttt{NotificationType}, and \texttt{ReportStatus}), adding \texttt{InviteToken} in Phase 3 and \texttt{SystemSetting} in Phase 8. Table~\ref{tab:entity-directory} documents all 18 models.
+
+\begin{longtable}{@{}p{3.0cm}p{1.9cm}p{2.9cm}p{5.5cm}@{}}
+\caption{CampusConnect Complete Relational Entity Directory (18 Prisma Models)}\label{tab:entity-directory}\\
+\toprule
+\textbf{Model Name} & \textbf{Primary Key} & \textbf{Foreign Keys} & \textbf{Operational Function} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Model Name} & \textbf{Primary Key} & \textbf{Foreign Keys} & \textbf{Operational Function} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+User & id (String) & --- & Profile, hashed password, role, department, batch, verification, suspension. \\
+Account & id (String) & userId & NextAuth provider linkage with compound \texttt{[provider, providerAccountId]}. \\
+Session & id (String) & userId & NextAuth database session token store with expiry. \\
+VerificationToken & token & --- & Cryptographic verification tokens with compound \texttt{[identifier, token]}. \\
+InviteToken & id (String) & createdBy (User id) & Admin-issued invite links with pre-assigned role, maxUses, usedCount, expiry. \\
+Post & id (String) & authorId, groupId? & Community/group posts with optional media, \texttt{isFlagged}, \texttt{flagReason}, \texttt{isHidden}. \\
+Comment & id (String) & authorId, postId & Threaded discussions on posts, screened by AI safety filter. \\
+Like & id (String) & userId, postId & Engagement toggle enforcing \texttt{@@unique([userId, postId])}. \\
+FriendRequest & id (String) & senderId, receiverId & Pending/accepted/rejected connection requests with unique pair index. \\
+Friendship & id (String) & userAId, userBId & Canonical bidirectional friendship links (\texttt{userAId < userBId}). \\
+Group & id (String) & --- & Academic spaces categorized by \texttt{GroupType} (\texttt{SUBJECT}, \texttt{BATCH}, \texttt{LAB}, \texttt{CLUB}). \\
+GroupMember & id (String) & userId, groupId & Group membership and local role (\texttt{ADMIN}, \texttt{MEMBER}). \\
+Material & id (String) & uploaderId, groupId & Cloudinary file URLs, fileType, and virtual folder taxonomy. \\
+Event & id (String) & creatorId, groupId? & Group academic schedules and private personal tasks (\texttt{EventType}). \\
+Message & id (String) & senderId, receiverId & Direct 1-on-1 chat payloads with optional image URL and \texttt{isRead} flag. \\
+Notification & id (String) & userId & Targeted real-time alerts typed by \texttt{NotificationType}. \\
+ModerationReport & id (String) & postId, reporterId & AI-flagged and user-reported moderation incidents (\texttt{ReportStatus}). \\
+SystemSetting & id (\texttt{"default"}) & --- & Singleton platform config: \texttt{joinPolicy}, \texttt{allowedDomains}, AI toggle/sensitivity. \\
+\end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,
+  erbox/.style={
+    rectangle, rounded corners=3pt, draw=black!70, line width=0.8pt, align=center,
+    font=\small, minimum height=1.05cm, text width=3.4cm, inner sep=3pt
+  },
+  erbox_wide/.style={
+    rectangle, rounded corners=3pt, draw=black!70, line width=0.8pt, align=center,
+    font=\small, minimum height=1.05cm, text width=3.85cm, inner sep=3pt
+  },
+  flowarrow/.style={-{Stealth[length=2.8mm, width=2.0mm]}, line width=0.8pt, shorten >= 4.5pt, shorten <= 3pt}
+]
+\node[erbox, fill=tealbox] (user) at (-5.7, 0) {\textbf{User}\\[1.5pt] \scriptsize (\texttt{id, role, email})};
+\node[erbox, fill=purplebox] (post) at (0, 1.35) {\textbf{Post}\\[1.5pt] \scriptsize (\texttt{id, content, isHidden})};
+\node[erbox_wide, fill=orangebox] (modreport) at (5.7, 1.35) {\textbf{ModerationReport}\\[1.5pt] \scriptsize (\texttt{id, aiFlagged, status})};
+\node[erbox, fill=tealbox] (group) at (0, -0.9) {\textbf{Group}\\[1.5pt] \scriptsize (\texttt{id, type, isOpen})};
+\node[erbox_wide, fill=greenbox] (material) at (5.7, -0.9) {\textbf{Material}\\[1.5pt] \scriptsize (\texttt{id, fileUrl, folder})};
+\node[erbox, fill=bluebox] (message) at (-5.7, -2.5) {\textbf{Message}\\[1.5pt] \scriptsize (\texttt{id, content, isRead})};
+\node[erbox, fill=yellowbox] (event) at (0, -2.9) {\textbf{Event}\\[1.5pt] \scriptsize (\texttt{id, type, isPrivate})};
+\node[erbox_wide, fill=pinkbox] (setting) at (5.7, -2.9) {\textbf{SystemSetting}\\[1.5pt] \scriptsize (\texttt{id="default", aiSensitivity})};
+
+\draw[flowarrow] (user.east) -- node[above=2pt,sloped,font=\scriptsize,pos=0.54]{1:N Authors} (post.west);
+\draw[flowarrow] (post.east) -- node[above=2pt,font=\scriptsize,pos=0.50]{1:N Flags} (modreport.west);
+\draw[flowarrow] (user.east) -- node[below=2pt,sloped,font=\scriptsize,pos=0.54]{M:N Joins} (group.west);
+\draw[flowarrow] (group.east) -- node[above=2pt,font=\scriptsize,pos=0.50]{1:N Indexes} (material.west);
+\draw[flowarrow] (user.south) -- node[left=3pt,font=\scriptsize,pos=0.50]{1:N Exchanges} (message.north);
+\draw[flowarrow] (group.south) -- node[right=2pt,font=\scriptsize,pos=0.50]{1:N Schedules} (event.north);
+\end{tikzpicture}
+\caption{Core Relational Schema Associations and Cascade Graph}
+\label{fig:er-graph}
+\end{figure}
+
+% =====================================================
+% CHAPTER 3 -- COMPLETE IMPLEMENTATION (PHASES 0--10)
+% =====================================================
+\chapter{Complete Implementation (Phases 0 Through 10)}
+
+\section{Phases 0--1: Technical Foundation and Relational Persistence}
+
+The application codebase resides in \texttt{code/} and runs on Next.js 16.3.4, React 19.2.8, TypeScript 5, and Tailwind CSS v4. A custom design system (\texttt{code/design-system/campusconnect/MASTER.md} and \texttt{src/app/globals.css}) defines semantic CSS custom properties anchored by Rose Primary (\texttt{\#E11D48}), Blue Accent (\texttt{\#2563EB}), and Slate surfaces, defaulting to Obsidian Dark mode (\texttt{\#070A11}) with a synchronized Light/Dark toggle.
+
+Prisma 7 decouples datasource configuration into \texttt{code/prisma.config.ts} and requires an explicit driver adapter (\texttt{@prisma/adapter-pg} backed by \texttt{pg.Pool}). To prevent connection pool exhaustion across Next.js Hot Module Reloading (HMR), \texttt{src/lib/prisma.ts} attaches the \texttt{PrismaClient} instance to \texttt{globalThis}. Declarative migrations (\texttt{20260906145538\_init} and \texttt{20260913154132\_add\_invite\_token}) and an idempotent seed script (\texttt{prisma/seed.ts}) provision baseline \texttt{ADMIN}, \texttt{TEACHER}, and \texttt{STUDENT} accounts (\texttt{admin@campus.edu}, \texttt{teacher@campus.edu}, \texttt{alex@campus.edu}, \texttt{priya@campus.edu}) alongside initial group and feed records.
+
+\section{Phase 2: Core Shared Libraries and Infrastructure}
+
+Core singletons and security utilities in \texttt{code/src/lib/} standardize cross-module execution:
+\begin{itemize}
+    \item \texttt{src/lib/auth.ts} \& \texttt{src/types/next-auth.d.ts}: Configures NextAuth JWT strategy (30-day session lifetime) with credentials verification via \texttt{bcryptjs}, suspended-account rejection, and strongly typed \texttt{id}, \texttt{role}, \texttt{department}, and \texttt{batch} claims.
+    \item \texttt{src/lib/cloudinary.ts}: Normalizes \texttt{File}, \texttt{Blob}, Node \texttt{Buffer}, \texttt{ArrayBuffer}, and data/remote URLs into Cloudinary \texttt{upload\_stream} calls, returning secure HTTPS URLs and public IDs alongside \texttt{deleteFile()} cleanup.
+    \item \texttt{src/lib/gemini.ts}: Implements \texttt{moderateContent()} targeting \texttt{gemini-2.5-flash} with dynamic sensitivity system prompts and a deterministic regex fallback engine.
+    \item \texttt{src/lib/utils.ts} \& \texttt{src/lib/socket.ts}: Exports \texttt{cn()} (\texttt{clsx} + \texttt{tailwind-merge}), \texttt{formatDate()}, \texttt{timeAgo()}, and a browser-safe lazy Socket.io client singleton.
+    \item \texttt{src/proxy.ts}: Next.js 16 route guard middleware inspecting encrypted JWT claims across \texttt{/feed}, \texttt{/profile}, \texttt{/friends}, \texttt{/groups}, \texttt{/materials}, \texttt{/schedule}, \texttt{/messages}, \texttt{/notifications}, \texttt{/admin}, and \texttt{/settings}.
+\end{itemize}
+
+\section{Phase 3 (Deliverable 1): Authentication \& User System}
+
+Phase 3 established the closed-community entry barrier:
+\begin{enumerate}
+    \item \textbf{NextAuth Route Handler (\texttt{/api/auth/[...nextauth]}):} Exposes \texttt{GET}/\texttt{POST} authentication handlers wired to \texttt{authOptions}.
+    \item \textbf{Validated Registration (\texttt{POST /api/register}):} Enforces Zod input rules (password complexity requiring uppercase, lowercase, and numeric characters), duplicate email collision checks (\texttt{409 Conflict}), \texttt{bcryptjs} hashing (salt cost 12), and blocks self-registration as \texttt{ADMIN} (\texttt{403 Forbidden}) without a valid invite token.
+    \item \textbf{Atomic Invite Token System:} Admin endpoints (\texttt{/api/admin/invite}) issue time-bounded, usage-capped tokens; \texttt{/api/admin/invite/validate} checks token validity non-destructively; and \texttt{/join/[token]} registers users inside a \texttt{prisma.\$transaction} that atomically increments \texttt{usedCount} and binds the token's server-assigned role.
+    \item \textbf{Branded Auth UI \& Providers:} Dedicated \texttt{(auth)} routes (\texttt{/login}, \texttt{/register}, \texttt{/verify-email}, \texttt{/join/[token]}) paired with a client-boundary \texttt{Providers.tsx} component uniting NextAuth \texttt{SessionProvider} and Radix Toast notifications without breaking Server Component metadata in \texttt{src/app/layout.tsx}.
+\end{enumerate}
+
+\section{Phase 4 (Deliverable 2): User Profiles \& Social Network}
+
+Phase 4 delivered personal identity, social networking, and feed moderation:
+\begin{itemize}
+    \item \textbf{Dashboard Application Shell:} Combines \texttt{DashboardSidebar.tsx}, \texttt{MobileNav.tsx}, \texttt{TopNav.tsx}, and \texttt{ThemeToggle.tsx} across authenticated \texttt{(dashboard)} pages.
+    \item \textbf{Profile Engine (\texttt{/api/users/[id]}, \texttt{/api/upload}):} Displays user profile metadata, role badges, activity timelines (\texttt{All} / \texttt{Published} / \texttt{Under Review} tabs), dynamic relationship state (\texttt{SELF}, \texttt{FRIENDS}, \texttt{PENDING\_SENT}, \texttt{PENDING\_RECEIVED}, \texttt{NOT\_FRIENDS}), and Cloudinary avatar updates.
+    \item \textbf{Canonical Bidirectional Friend Graph:} Friend request acceptance in \texttt{PATCH /api/friends/request/[id]} enforces canonical lexicographical ordering (\texttt{[senderId, receiverId].sort()}) before inserting a single \texttt{Friendship} row inside \texttt{prisma.\$transaction}, preventing permutation duplicates while \texttt{GET /api/friends/suggestions} recommends peers from matching departments or batches.
+    \item \textbf{Social Feed Engine:} \texttt{/api/posts}, \texttt{/api/posts/[id]/like}, \texttt{/api/posts/[id]/comments}, and \texttt{/api/posts/[id]/report} provide paginated feeds, idempotent compound-key like toggles (\texttt{[userId, postId]}), threaded comments, and automatic AI moderation quarantine (Figure~\ref{fig:phase4-pipeline}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[flowbox=tealbox, text width=3.2cm] (submit) at (0, 0)
+  {User Submits Post\\[2pt] \footnotesize (Text \& Media)};
+
+\node[flowbox=purplebox, text width=3.4cm] (gemini2) at (4.7, 0)
+  {Gemini 2.5 Flash\\[2pt] Moderation Agent};
+
+\node[flowbox=greenbox, text width=3.2cm] (publish) at (10.2, 0)
+  {Publish to Feed\\[2pt] (\texttt{isHidden = false})};
+
+\node[flowbox=redbox, text width=3.4cm] (autohide2) at (4.7, -2.4)
+  {Auto-Hide Record\\[2pt] \footnotesize (\texttt{isHidden = true})};
+
+\node[flowbox=orangebox, text width=3.2cm] (adminq) at (10.2, -2.4)
+  {Admin Flagged Queue\\[2pt] \& \texttt{MODERATION\_FLAG}};
+
+\draw[flowarrow] (submit) -- (gemini2);
+\draw[flowarrow] (gemini2) -- node[above=2pt,font=\scriptsize]{Verdict: Safe} (publish);
+\draw[flowarrow] (gemini2) -- node[right=2pt,font=\scriptsize]{Flagged} (autohide2);
+\draw[flowarrow] (autohide2) -- node[above=2pt,font=\scriptsize,align=center]{Create Report\\\& Notify Admins} (adminq);
+\end{tikzpicture}
+\caption{Social Feed Publishing and Automated AI Moderation Pipeline}
+\label{fig:phase4-pipeline}
+\end{figure}
+
+\section{Phase 5 (Deliverable 3): Academic Groups \& Course Materials Hub}
+
+Phase 5 structured academic communities and resource sharing across \texttt{SUBJECT}, \texttt{BATCH}, \texttt{LAB}, and \texttt{CLUB} categories:
+\begin{itemize}
+    \item \textbf{Academic Groups API \& UI:} \texttt{POST /api/groups} restricts group creation to \texttt{TEACHER} and \texttt{ADMIN} accounts and atomically assigns the creator as \texttt{GroupMemberRole.ADMIN}. Supporting endpoints handle open enrollment (\texttt{/api/groups/[id]/join}), member invitations, and role promotion/removal (\texttt{/api/groups/[id]/members/[userId]}).
+    \item \textbf{Course Materials Hub:} Group members and platform admins upload multipart files or external resource links via \texttt{POST /api/groups/[id]/materials} into Cloudinary (\texttt{campusconnect/materials/\{groupId\}}) with flat virtual folder tags (\texttt{folder}) avoiding recursive SQL CTE overhead. Deletion (\texttt{DELETE /api/materials/[id]}) is restricted to the original uploader, a group admin, or a platform admin.
+    \item \textbf{In-Browser PDF Preview:} \texttt{PdfViewerModal.tsx} streams PDF resources inline inside a responsive modal alongside \texttt{FileUploader.tsx} and global cross-group search in \texttt{/materials} (Figure~\ref{fig:phase5-pipeline}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.3cm]
+\node[flowbox=tealbox, text width=3cm] (upload) {Member/Faculty Uploads PDF or Notes};
+\node[flowbox=purplebox, text width=3cm, right=of upload] (cloudstream) {Cloudinary Streaming Buffer Upload};
+\node[flowbox=greenbox, text width=3cm, right=of cloudstream] (commit) {Commit Material Record to Prisma PG};
+\node[flowbox=orangebox, text width=3cm, below=of upload] (query) {Student Queries Material Hub};
+\node[flowbox=yellowbox, text width=3cm, right=of query] (filter) {Folder Filter \& Search Query};
+\node[flowbox=bluebox, text width=3cm, right=of filter] (preview) {In-Browser PDF Preview Modal};
+
+\draw[flowarrow] (upload) -- (cloudstream);
+\draw[flowarrow] (cloudstream) -- (commit);
+\draw[flowarrow] (commit.south) .. controls +(0,-0.6) and +(0,0.6) .. (query.north);
+\draw[flowarrow] (query) -- (filter);
+\draw[flowarrow] (filter) -- (preview);
+\end{tikzpicture}
+\caption{Course Materials Upload, Folder Indexing, and In-Browser PDF Preview Pipeline}
+\label{fig:phase5-pipeline}
+\end{figure}
+
+\section{Phase 6 (Deliverable 4): Unified Academic Schedule Board}
+
+Phase 6 delivered academic calendar coordination across personal and group contexts:
+\begin{itemize}
+    \item \textbf{Events API (\texttt{/api/events}, \texttt{/api/events/[id]}, \texttt{/api/groups/[id]/events}):} Supports filtering by event category (\texttt{LECTURE}, \texttt{EXAM}, \texttt{ASSIGNMENT}, \texttt{REMINDER}, \texttt{OTHER}), group scope (\texttt{personal} vs.\ specific \texttt{groupId}), and date/month boundaries.
+    \item \textbf{Scope Isolation \& Authorization:} Private personal reminders (\texttt{groupId: null}, \texttt{isPrivate: true}) are accessible only to their creator; group events require \texttt{TEACHER}, platform \texttt{ADMIN}, or \texttt{GroupMemberRole.ADMIN} privileges; and platform-wide public events are restricted to \texttt{ADMIN}.
+    \item \textbf{Calendar UI \& UTC Normalization:} \texttt{CalendarView.tsx} and \texttt{EventModal.tsx} provide Month, Week, and Agenda views with color-coded event badges, padded UTC month-window queries preventing off-by-one boundary truncation, and automated \texttt{NEW\_EVENT} notifications dispatched to enrolled group members.
+\end{itemize}
+
+\section{Phase 7 (Deliverable 5): Real-Time Direct Messaging \& Notifications}
+
+Phase 7 introduced low-latency peer communication and live notification delivery:
+\begin{itemize}
+    \item \textbf{Unified Custom HTTP + Socket.io Server (\texttt{code/server.ts}):} Co-hosts the Next.js App Router handler and \texttt{SocketIOServer} on port 3000 without CORS split-origin friction. Upon connection, clients join \texttt{user:\$\{userId\}} for targeted alerts and canonical 1-on-1 rooms (\texttt{chat:\$\{[userA, userB].sort().join(":")\}}) for \texttt{message:send}, \texttt{message:new}, \texttt{typing:start}, \texttt{typing:stop}, and \texttt{notification:emit} events.
+    \item \textbf{Messaging APIs \& Single-Query Inbox Aggregation:} \texttt{GET /api/messages} eliminates $N+1$ inbox queries by fetching user messages in one descending query and aggregating partner previews and unread tallies in an $O(M)$ JavaScript \texttt{Map}. \texttt{POST /api/messages} persists text/image payloads and emits \texttt{NEW\_MESSAGE} notifications; \texttt{/api/messages/[userId]} and \texttt{/api/messages/read/[userId]} load threads and clear unread flags.
+    \item \textbf{Chat UI \& Notification Bell:} Split-pane messaging interface (\texttt{UserChatList.tsx}, \texttt{ChatBox.tsx}, \texttt{MessageInput.tsx}, \texttt{/messages}) alongside \texttt{NotificationDropdown.tsx} in \texttt{TopNav}, featuring unread badge counters, deep links, individual/bulk mark-as-read (\texttt{/api/notifications}, \texttt{/api/notifications/[id]}), and a 30-second fallback polling interval.
+\end{itemize}
+
+\section{Phase 8 (Deliverable 6): Admin Control Panel \& Role Hardening}
+
+Phase 8 delivered institutional governance and security controls across four dedicated sub-pages linked via \texttt{AdminSubNav.tsx}:
+\begin{itemize}
+    \item \textbf{Overview Telemetry (\texttt{/admin}, \texttt{GET /api/admin/stats}):} Uses parallel \texttt{Promise.all} aggregations to display user breakdowns by role, suspended/verified counts, active groups, flagged posts, pending reports, active invites, and recent registrations.
+    \item \textbf{User Directory \& Self-Lockout Protection (\texttt{/admin/users}, \texttt{UserTable.tsx}):} Features 250ms debounced search (automatically resetting pagination to page 1), role/status filtering, role updates, suspension toggles, and deletion via \texttt{PATCH/DELETE /api/admin/users/[id]}. Dual-layer self-protection guards (\texttt{session.user.id === id}) block administrators from suspending, demoting, or deleting their own account at both API and UI levels.
+    \item \textbf{Moderation Queue (\texttt{/admin/moderation}, \texttt{ModerationQueueCard.tsx}):} Filters reports by status (\texttt{PENDING}, \texttt{REMOVED}, \texttt{DISMISSED}, \texttt{ALL}) and origin (\texttt{AI} vs.\ \texttt{USER}). Resolving a report via \texttt{PATCH /api/admin/reports/[id]} executes an atomic \texttt{prisma.\$transaction} updating \texttt{ModerationReport.status}, \texttt{reviewedAt}, and the post's \texttt{isHidden}/\texttt{isFlagged} flags together.
+    \item \textbf{Governance Settings (\texttt{/admin/settings}, \texttt{SystemSetting}):} Persists \texttt{joinPolicy} (\texttt{OPEN}, \texttt{DOMAIN\_RESTRICTED}, \texttt{INVITE\_ONLY}), \texttt{allowedDomains}, \texttt{aiModerationEnabled}, and \texttt{aiSensitivity} inside a canonical \texttt{id="default"} singleton via Prisma \texttt{upsert}.
+\end{itemize}
+
+\section{Phase 9 (Deliverable 7): Agentic AI Content Moderation}
+
+Phase 9 transformed moderation into a configurable, resilient runtime guardrail across posts and comments:
+\begin{itemize}
+    \item \textbf{Dynamic Sensitivity Prompting (\texttt{src/lib/gemini.ts}):} Generates policy instructions dynamically from \texttt{SystemSetting.aiSensitivity} (\texttt{STRICT}, \texttt{MODERATE}, \texttt{LENIENT}) using \texttt{gemini-2.5-flash} at temperature \texttt{0.1} with \texttt{responseMimeType: "application/json"}, markdown-fence sanitization, structured categories (\texttt{HATE\_SPEECH}, \texttt{HARASSMENT}, \texttt{EXPLICIT}, \texttt{ACADEMIC\_DISHONESTY}, \texttt{SCAM}, \texttt{OTHER}, \texttt{NONE}), and automatic fallback to \texttt{fallbackRuleBasedModeration()} when API keys are absent or external calls fail.
+    \item \textbf{Pre-Commit Quarantine \& Admin Fan-Out:} In \texttt{POST /api/posts}, violating posts are persisted with \texttt{isFlagged: true} and \texttt{isHidden: true}, queued as \texttt{PENDING} \texttt{ModerationReport} records, and broadcast to all \texttt{ADMIN} accounts in parallel via \texttt{Promise.allSettled} (\texttt{NotificationType.MODERATION\_FLAG}). \texttt{POST /api/posts/[id]/comments} likewise screens comments prior to insertion and rejects policy violations with HTTP \texttt{400}.
+    \item \textbf{Rolling 24-Hour Telemetry:} \texttt{GET /api/admin/settings} computes both rolling 24-hour flagged counts and cumulative intercepted totals in parallel for the \texttt{/admin/settings} console.
+\end{itemize}
+
+\section{Phase 10 (Deliverable 8): Polish, CI/CD \& Production Readiness}
+
+Phase 10 hardened the platform for production delivery and cross-device usability:
+\begin{itemize}
+    \item \textbf{Cross-Breakpoint Responsive Audit (\texttt{375px}, \texttt{768px}, \texttt{1280px}):} Extracted a unified \texttt{getDashboardNavItems(userId, role)} registry in \texttt{src/components/layout/navItems.ts}, added an accessible mobile slide-over drawer in \texttt{TopNav.tsx} exposing Materials, Messages, Admin Control, Theme Mode, and Sign Out on mobile, consolidated group workspace tabs into \texttt{GroupSubNav.tsx} (\texttt{whitespace-nowrap shrink-0}), and wrapped the 7-column Month grid in \texttt{CalendarView.tsx} inside an \texttt{overflow-x-auto} container with \texttt{min-w-[640px]}.
+    \item \textbf{Skeleton Loaders, Empty States \& Error Boundaries:} Added composable skeleton primitives in \texttt{src/components/ui/Skeleton.tsx}, App Router segment \texttt{loading.tsx} files (\texttt{(dashboard)}, \texttt{feed}, \texttt{profile/[id]}, \texttt{groups}, \texttt{admin}), \texttt{src/app/(dashboard)/error.tsx}, \texttt{src/app/global-error.tsx}, and \texttt{src/app/not-found.tsx}.
+    \item \textbf{Windows Bundler Parity Fix in \texttt{server.ts}:} Resolved a Next.js 16 Turbopack Windows directory-junction crash (\texttt{os error 5}) in \texttt{code/server.ts} by explicitly initializing \texttt{next(\{ dev, hostname, port, webpack: true \})}, aligning custom Socket.io server execution with \texttt{package.json}'s \texttt{--webpack} scripts.
+    \item \textbf{GitHub Actions CI \& Deployment Documentation:} Added \texttt{.github/workflows/ci.yml} running \texttt{npm ci}, \texttt{npx prisma generate}, \texttt{npx tsc --noEmit}, \texttt{npm run lint}, and \texttt{npm run build} on Node.js 20; added \texttt{"start:socket": "tsx server.ts"} in \texttt{code/package.json}; authored \texttt{code/DEPLOYMENT.md} detailing Railway/Render single-service vs.\ split Vercel + Socket.io hosting; and updated \texttt{docs/index.md}.
+\end{itemize}
+
+% =====================================================
+% CHAPTER 4 -- SYSTEM MODELING, GANTT CHART & TEST CASES
+% =====================================================
+\chapter{System Modeling Diagrams, Gantt Schedule, and Test Cases}
+
+This chapter consolidates all formal software engineering modeling artifacts, the complete project execution schedule (Phases 0 through 10), and the designated Test Cases section for CampusConnect.
+
+\section{UML and Software Engineering Diagrams}
+
+All eight system modeling diagram suites produced in \texttt{docs/Diagrams/} are documented and embedded below, covering structural, behavioral, interaction, deployment, relational, and multi-level data flow views. \emph{(Note: Static labels in earlier diagram plates referencing ``14 Tables'' or \texttt{src/middleware.ts} reflect the baseline architecture prior to adding \texttt{InviteToken}, \texttt{SystemSetting}, and Next.js 16's \texttt{src/proxy.ts} convention.)}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{UseCaseDiagram.pdf}
+\caption{UML Use Case Diagram: Actors, System Boundary, \texttt{<<include>>}, and \texttt{<<extend>>} Relationships}
+\label{fig:uml-usecase}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{Class_diagram.pdf}
+\caption{UML Class Diagram: Core Domain Models, Enumerations, Associations, and \texttt{GeminiModerationService}}
+\label{fig:uml-class}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{CampusConnect_ActivityDiagram.pdf}
+\caption{UML Activity Diagram with Swimlanes: Onboarding, Collaboration, AI Moderation, and Governance}
+\label{fig:uml-activity}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{Sequence_diagram.pdf}
+\caption{UML Sequence Diagram: Post Creation, Cloudinary Upload, Gemini AI Moderation, and Socket Broadcast}
+\label{fig:uml-sequence}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{Collaboration_diagram.pdf}
+\caption{UML Collaboration (Communication) Diagram: Real-Time Messaging and Notification Broadcast}
+\label{fig:uml-collaboration}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{Deployment_diagram.pdf}
+\caption{UML Deployment Diagram: Client Browser, Node.js/Socket.io Server, Neon PostgreSQL, Gemini, and Cloudinary}
+\label{fig:uml-deployment}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{CampusConnect_ERDiagram.pdf}
+\caption{Entity-Relationship (ER) Diagram: Relational Entities, Keys, and Cardinality Associations}
+\label{fig:uml-er}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=1]{DataflowDiagram.pdf}
+\caption{Data Flow Diagram (Level 0 Context Diagram): CampusConnect External Entities and Flows}
+\label{fig:dfd-level0}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=2]{DataflowDiagram.pdf}
+\caption{Data Flow Diagram (Level 1 System Decomposition): Core Subsystems and Data Stores}
+\label{fig:dfd-level1}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=3]{DataflowDiagram.pdf}
+\caption{Data Flow Diagram (Level 2 Subsystem 4.0): Academic Groups and Course Materials}
+\label{fig:dfd-level2-groups}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=4]{DataflowDiagram.pdf}
+\caption{Data Flow Diagram (Level 2 Subsystem 7.0): AI Content Moderation Pipeline}
+\label{fig:dfd-level2-ai}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=5]{DataflowDiagram.pdf}
+\caption{Data Flow Diagram (Level 2 Subsystem 8.0): Admin Control Panel and Governance}
+\label{fig:dfd-level2-admin}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\section{Project Schedule and Gantt Chart (Phases 0 Through 10)}
+
+The complete CampusConnect implementation spanned from \textbf{August 17, 2026} through \textbf{November 29, 2026} across 51 tracked tasks in Phases 0 through 10. Per the master project schedule in \texttt{docs/campus\_connect-gantt-chart\_ms.xlsx}, all 51 tasks are \textbf{100\% completed}. Table~\ref{tab:master-schedule} details every task, assignee, timeline, and completion status, followed by the visual Gantt chart.
+
+\begin{longtable}{@{}p{6.6cm}p{3.0cm}p{1.2cm}p{1.8cm}p{1.8cm}@{}}
+\caption{Complete CampusConnect Project Task Schedule (Phases 0 Through 10 -- 100\% Completed)}\label{tab:master-schedule}\\
+\toprule
+\textbf{Phase / Task} & \textbf{Assigned To} & \textbf{Progress} & \textbf{Start} & \textbf{End} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase / Task} & \textbf{Assigned To} & \textbf{Progress} & \textbf{Start} & \textbf{End} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\textbf{Phase 0 -- Project Scaffold}} \\
+0.1 Initialize Next.js Project & Aayushmaan S. Meyan & 100\% & 2026-08-17 & 2026-08-18 \\
+0.2 Install Core Dependencies & Aayushmaan S. Meyan & 100\% & 2026-08-18 & 2026-08-20 \\
+0.3 Initialize Prisma \& Provider Config & Aayushmaan S. Meyan & 100\% & 2026-08-20 & 2026-08-22 \\
+0.4 Create \texttt{.env.example} Environment Spec & Aayushmaan S. Meyan & 100\% & 2026-08-22 & 2026-08-23 \\
+0.5 Update Build \& Dev Makefile in \texttt{code/} & Aayushmaan S. Meyan & 100\% & 2026-08-24 & 2026-08-25 \\
+0.6 Configure \texttt{next.config.ts} (Remote Images) & Aayushmaan S. Meyan & 100\% & 2026-08-25 & 2026-08-26 \\
+0.7 Configure Global Styles (\texttt{globals.css}) & Aayushmaan S. Meyan & 100\% & 2026-08-26 & 2026-08-28 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 1 -- Database Schema (Prisma)}} \\
+1.1 Define Prisma Schema (Models \& Enums) & Aayushmaan S. Meyan & 100\% & 2026-08-28 & 2026-08-30 \\
+1.2 Run Initial Migration \& Generate Client & Aayushmaan S. Meyan & 100\% & 2026-08-30 & 2026-08-31 \\
+1.3 Create Seed File (\texttt{prisma/seed.ts}) & Aayushmaan S. Meyan & 100\% & 2026-08-31 & 2026-09-01 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 2 -- Core Library Setup}} \\
+2.1 Prisma Client Singleton (\texttt{src/lib/prisma.ts}) & Divyansh Jasrotia & 100\% & 2026-09-01 & 2026-09-02 \\
+2.2 NextAuth Configuration (\texttt{src/lib/auth.ts}) & Divyansh Jasrotia & 100\% & 2026-09-01 & 2026-09-02 \\
+2.3 TypeScript Type Extensions (\texttt{next-auth.d.ts}) & Divyansh Jasrotia & 100\% & 2026-09-02 & 2026-09-02 \\
+2.4 Cloudinary Helper (\texttt{src/lib/cloudinary.ts}) & Divyansh Jasrotia & 100\% & 2026-09-02 & 2026-09-02 \\
+2.5 Gemini AI Helper (\texttt{src/lib/gemini.ts}) & Prakhar Saxena & 100\% & 2026-09-03 & 2026-09-04 \\
+2.6 Utility Functions (\texttt{src/lib/utils.ts}) & Prakhar Saxena & 100\% & 2026-09-04 & 2026-09-05 \\
+2.7 Socket.io Client Helper (\texttt{src/lib/socket.ts}) & Prakhar Saxena & 100\% & 2026-09-05 & 2026-09-06 \\
+2.8 Route Guard Middleware (\texttt{src/proxy.ts}) & Prakhar Saxena & 100\% & 2026-09-06 & 2026-09-06 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 3 -- Deliverable 1: Authentication \& User System}} \\
+3.1 NextAuth API Route & Aayushmaan S. Meyan & 100\% & 2026-09-10 & 2026-09-10 \\
+3.2 Register API (\texttt{src/app/api/register/route.ts}) & Aayushmaan S. Meyan & 100\% & 2026-09-10 & 2026-09-10 \\
+3.3 Auth Pages UI (Layout, Login, Register, Verify) & Aayushmaan S. Meyan & 100\% & 2026-09-10 & 2026-09-11 \\
+3.4 Session Provider Wrapper (\texttt{src/app/layout.tsx}) & Aayushmaan S. Meyan & 100\% & 2026-09-11 & 2026-09-11 \\
+3.5 Invite Link System (\texttt{/api/admin/invite}) & Aayushmaan S. Meyan & 100\% & 2026-09-11 & 2026-09-11 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 4 -- Deliverable 2: User Profiles \& Social Network}} \\
+4.1 Dashboard Layout (\texttt{(dashboard)/layout.tsx}) & Divyansh Jasrotia & 100\% & 2026-09-12 & 2026-09-12 \\
+4.2 Profile Page \& API (\texttt{/api/users/[id]}) & Divyansh Jasrotia & 100\% & 2026-09-12 & 2026-09-13 \\
+4.3 Friend System API \& UI (\texttt{/api/friends}) & Divyansh Jasrotia & 100\% & 2026-09-12 & 2026-09-13 \\
+4.4 Social Feed API \& UI (\texttt{/api/posts}) & Divyansh Jasrotia & 100\% & 2026-09-13 & 2026-09-13 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 5 -- Deliverable 3: Academic Groups \& Course Materials}} \\
+5.1 Groups API (\texttt{/api/groups}) & Prakhar Saxena & 100\% & 2026-09-14 & 2026-09-14 \\
+5.2 Group Pages UI (Grid, Feed, Members) & Prakhar Saxena & 100\% & 2026-09-14 & 2026-09-14 \\
+5.3 Course Materials API (\texttt{/api/groups/[id]/materials}) & Prakhar Saxena & 100\% & 2026-09-14 & 2026-09-14 \\
+5.4 Course Materials UI (\texttt{FileUploader}, \texttt{PdfViewerModal}) & Prakhar Saxena & 100\% & 2026-09-14 & 2026-09-14 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 6 -- Deliverable 4: Schedule Board}} \\
+6.1 Events API (\texttt{/api/events}) & Aayushmaan S. Meyan & 100\% & 2026-10-04 & 2026-10-05 \\
+6.2 Schedule UI (\texttt{CalendarView} \& \texttt{EventModal}) & Aayushmaan S. Meyan & 100\% & 2026-10-05 & 2026-10-06 \\
+6.3 Event Notifications \& Broadcast & Aayushmaan S. Meyan & 100\% & 2026-10-06 & 2026-10-06 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 7 -- Deliverable 5: Real-Time Communication}} \\
+7.1 Custom Server Setup (\texttt{server.ts} with Socket.io) & Divyansh Jasrotia & 100\% & 2026-10-07 & 2026-10-07 \\
+7.2 Messaging API (\texttt{/api/messages}) & Divyansh Jasrotia & 100\% & 2026-10-07 & 2026-10-08 \\
+7.3 Messaging UI (\texttt{UserChatList} \& \texttt{ChatBox}) & Divyansh Jasrotia & 100\% & 2026-10-08 & 2026-10-09 \\
+7.4 Notifications API (\texttt{/api/notifications}) & Prakhar Saxena & 100\% & 2026-10-09 & 2026-10-10 \\
+7.5 Notification Bell UI (\texttt{NotificationDropdown}) & Prakhar Saxena & 100\% & 2026-10-10 & 2026-10-10 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 8 -- Deliverable 6: Admin Control Panel}} \\
+8.1 Admin API Routes (Users, Settings, Reports) & Prakhar Saxena & 100\% & 2026-10-10 & 2026-10-11 \\
+8.2 Admin Pages (Dashboard, Users, Moderation, Settings) & Aayushmaan S. Meyan & 100\% & 2026-10-24 & 2026-10-25 \\
+8.3 Role Guards (Middleware \& API Protection) & Aayushmaan S. Meyan & 100\% & 2026-10-25 & 2026-10-25 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 9 -- Deliverable 7: AI Agentic Moderation}} \\
+9.1 Moderation Flow in \texttt{POST /api/posts} & Divyansh Jasrotia & 100\% & 2026-10-26 & 2026-10-26 \\
+9.2 Sensitivity Levels (\texttt{STRICT}/\texttt{MODERATE}/\texttt{LENIENT}) & Prakhar Saxena & 100\% & 2026-10-28 & 2026-10-29 \\
+9.3 Admin AI Controls \& Analytics & Prakhar Saxena & 100\% & 2026-10-29 & 2026-10-29 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Phase 10 -- Deliverable 8: Polish \& Deployment}} \\
+10.1 Responsive Design Audit (Mobile/Tablet/Desktop) & Aayushmaan S. Meyan & 100\% & 2026-11-19 & 2026-11-20 \\
+10.2 Loading States, Skeletons \& Empty States & Divyansh Jasrotia & 100\% & 2026-11-21 & 2026-11-22 \\
+10.3 GitHub Actions CI (\texttt{.github/workflows/ci.yml}) & Prakhar Saxena & 100\% & 2026-11-23 & 2026-11-23 \\
+10.4 Production Cloud Deployment Prep (\texttt{DEPLOYMENT.md}) & Aayushmaan S. Meyan & 100\% & 2026-11-23 & 2026-11-24 \\
+10.5 Update Documentation (\texttt{docs/index.md}) & Divyansh Jasrotia & 100\% & 2026-11-24 & 2026-11-24 \\
+10.6 UAT Checklist \& Role Verification & Prakhar Saxena & 100\% & 2026-11-25 & 2026-11-29 \\
+\end{longtable}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=1]{campus_connect-gantt-chart_ms.pdf}
+\caption{Master Project Gantt Chart (Page 1: Phases 0 Through 6, Aug 17 -- Oct 11, 2026)}
+\label{fig:gantt-part1}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio,page=2]{campus_connect-gantt-chart_ms.pdf}
+\caption{Master Project Gantt Chart (Page 2: Phases 7 Through 10, Oct 5 -- Nov 29, 2026)}
+\label{fig:gantt-part2}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\section{Test Cases}
+
+Comprehensive end-to-end functional and User Acceptance Testing (UAT) was executed manually on the deployed CampusConnect application at \url{https://ucs503p-202627odd-campusconnect-production.up.railway.app} and verified against its connected Neon PostgreSQL database on \textbf{2026-11-30}. All created user accounts, feed posts, moderation reports, peer connections, direct messages, study groups, uploaded course materials, and schedule events remain persisted in the live database. Complete step-by-step test records and dropdown validations are likewise stored in \texttt{docs/Test\_Case.xlsx}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+\textbf{Total Cases} & \textbf{Passed} & \textbf{Failed (Defect)} & \textbf{Blocked} & \textbf{Target Environment \& Build} \\
+\midrule
+\textbf{18} & \textcolor[HTML]{1E5C37}{\textbf{17}} & \textcolor[HTML]{9B1C1C}{\textbf{1}} & \textcolor[HTML]{805300}{\textbf{0}} & Production (Railway + Neon PostgreSQL) (\texttt{v0.1.0 (Next.js 16.3.4)}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Database Persistence Verification:} Inspection of the production Neon PostgreSQL database confirmed persisted records across all modules (\texttt{users=9}, \texttt{groups=3}, \texttt{posts=10}, \texttt{comments=2}, \texttt{likes=2}, \texttt{friends=2}, \texttt{materials=1}, \texttt{events=1}, \texttt{msgs=1}, \texttt{notifs=6}, \texttt{reports=3}, and \texttt{invites=2}). Ensuring \texttt{NEXTAUTH\_URL} includes the \texttt{https://} scheme in Railway environment variables allows \texttt{next-auth/jwt} middleware to verify the \texttt{\_\_Secure-next-auth.session-token} cookie properly and generates HTTPS \texttt{/join/} invite links across all routes.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.7cm}p{1.4cm}p{3.8cm}p{2.3cm}p{4.3cm}@{}}
+\toprule
+\textbf{Account Name} & \textbf{Role} & \textbf{Username / Email} & \textbf{Password} & \textbf{Retained DB Record / Scope} \\
+\midrule
+\textbf{Rohan Verma} & \texttt{STUDENT} & \texttt{rohan.test@thapar.edu} & \texttt{TestUser@2026} & Dept: Computer Science \& Engineering, Batch: 2025 (ID: cmx2a2zz00000dwjll3hoybsp) \\
+\textbf{Dr. Ananya Rao} & \texttt{TEACHER} & \texttt{ananya.rao@thapar.edu} & \texttt{Teacher@2026} & Registered via single-use invite cmx2e4czr000i10oqyq2oyfih (ID: cmx2e5fcz000j10oqzp2lwgrp) \\
+\textbf{Priya Sharma / Alex Chen / System Admin} & \texttt{SEEDED} & \texttt{priya@campus.edu / alex@campus.edu / admin@campus.edu} & \texttt{Password123!} & Seeded accounts used to test messaging, scheduling, friend requests, RBAC, and admin flows \\
+\bottomrule
+\end{tabular}
+\caption{Retained Live Test Accounts and Database Credentials}
+\label{tab:retained-qa-accounts}
+\end{table}
+
+\begin{landscape}
+\thispagestyle{fancy}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{}p{1.75cm}p{1.85cm}p{2.3cm}p{1.2cm}p{2.45cm}p{2.55cm}p{3.0cm}p{2.75cm}p{3.2cm}p{1.1cm}p{1.0cm}p{1.7cm}@{}}
+\caption{CampusConnect Live End-to-End Test Case Execution Matrix (CC-AUTH-001 through CC-UI-001)} \label{tab:live-test-cases} \\
+\toprule
+\textbf{ID} & \textbf{Module} & \textbf{Scenario / Objective} & \textbf{Type} & \textbf{Preconditions} & \textbf{Test Data} & \textbf{Test Steps} & \textbf{Expected Result} & \textbf{Actual Result} & \textbf{Status} & \textbf{Prio.} & \textbf{Evidence / Defect ID} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Module} & \textbf{Scenario / Objective} & \textbf{Type} & \textbf{Preconditions} & \textbf{Test Data} & \textbf{Test Steps} & \textbf{Expected Result} & \textbf{Actual Result} & \textbf{Status} & \textbf{Prio.} & \textbf{Evidence / Defect ID} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{CC-AUTH-001} & Authentication (D1) & Verify new student registration, login, and session persistence & Positive & Application is live on Railway; /register and /login are accessible; rohan.test@thapar.edu is not yet registered. & Name: Rohan Verma\newline Email: rohan.test@thapar.edu\newline Password: TestUser@2026\newline Role: Student | Dept: CSE | Batch: 2025 & 1. Open /register and fill all student details.\newline 2. Submit the form and sign in at /login.\newline 3. Confirm redirect to /feed and reload the browser tab. & Account is created (HTTP 201), user logs in with active session cookie, lands on /feed, and stays signed in after page refresh. & Account created cleanly (ID: cmx2a2zz00000dwjll3hoybsp). Signed in as Rohan Verma, landed on /feed, and session remained active after full page reload. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & User ID: cmx2a2zz00000dwjll3hoybsp; POST /api/register (201) \\
+\midrule
+\texttt{CC-AUTH-002} & Authentication (D1) & Reject wrong password login and duplicate email registration & Negative & Seeded student account alex@campus.edu already exists in database. & Login: alex@campus.edu / WrongPass123!\newline Register: alex@campus.edu / TestUser@2026 & 1. Try signing in on /login with wrong password.\newline 2. Visit /feed directly without logging in.\newline 3. Try registering again with alex@campus.edu. & Invalid login shows error alert; unauthenticated /feed redirects to /login; duplicate registration is rejected with HTTP 409. & Login displayed 'Invalid email or password.'; opening /feed logged-out redirected to /login; duplicate signup returned 409 'An account with this email already exists.' & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & POST /api/register (409); UI alert verified \\
+\midrule
+\texttt{CC-AUTH-003} & Authentication \& Invites (D1) & Onboard a faculty account via 1-use invite link and test link expiry & Boundary & Signed in as System Admin on /admin/settings; signed-out tab ready to test /join link twice. & Invite Role: TEACHER | Label: QA Faculty Invite | Max Uses: 1\newline Teacher: Dr. Ananya Rao (ananya.rao@thapar.edu / Teacher@2026) & 1. Generate 1-use Teacher invite link in /admin/settings.\newline 2. Sign out, open /join/<token>, and register Dr. Ananya Rao.\newline 3. Sign out again and reopen the same invite link. & First visit creates TEACHER account and redirects to /feed; second visit rejects reuse because max uses (1) is reached. & Registered Dr. Ananya Rao (ID: cmx2e5fcz000j10oqzp2lwgrp, role TEACHER) cleanly onto /feed. Reopening the link showed 'Invalid or Expired Link - This invite link has already been used the maximum number of times.' & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Invite token: cmx2e4czr000i10oqyq2oyfih; Teacher ID: cmx2e5fcz000j10oqzp2lwgrp \\
+\midrule
+\texttt{CC-RBAC-001} & Role Access Control (RBAC) & Restrict students from Admin console, admin APIs, and group creation & Negative & Logged in as Student (rohan.test@thapar.edu / alex@campus.edu), then as Admin (admin@campus.edu). & Student routes: /admin, /api/admin/stats, /groups\newline Admin route: /admin & 1. As Student, open /admin in the browser.\newline 2. Check /api/admin/stats response as Student.\newline 3. Open /groups as Student.\newline 4. Log in as Admin and open /admin. & Student is redirected away from /admin and gets 403 on admin APIs; Create Group button is hidden for students; Admin views dashboard. & Student visiting /admin was redirected to /feed; /api/admin/stats returned 403 'Forbidden. Admin only.'; Create Group was hidden on /groups for Student; Admin loaded /admin. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & GET /api/admin/stats (403); student redirect verified \\
+\midrule
+\texttt{CC-PROF-001} & User Profiles (D2) & Edit profile bio and confirm changes persist after page refresh & Positive & Signed in as Rohan Verma (rohan.test@thapar.edu). & Profile: /profile/cmx2a2zz00000dwjll3hoybsp\newline Bio: SE Lab QA Student - Testing CampusConnect live & 1. Open My Profile and click Edit Profile.\newline 2. Enter bio text and click Save Changes.\newline 3. Refresh the page and verify bio text. & Updated bio appears immediately on profile card and stays saved after browser refresh. & Bio updated cleanly and 'SE Lab QA Student - Testing CampusConnect live' remained visible after reloading the profile page. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & Medium & Profile ID: cmx2a2zz00000dwjll3hoybsp \\
+\midrule
+\texttt{CC-PROF-002} & Peer Discovery \& Search & Test top navigation search bar vs. Friends directory peer lookup & Boundary & Signed in as Rohan Verma on dashboard. & Search Query: 'Priya'\newline Areas: Top header search bar \& /friends (Suggestions tab) & 1. Type 'Priya' into top header search input and press Enter.\newline 2. Navigate to /friends $\rightarrow$ Suggestions tab. & Top search bar should filter/navigate to matching users or posts; Friends Suggestions tab displays peer cards. & /friends $\rightarrow$ Suggestions listed Priya Sharma and other campus peers cleanly. However, typing in the top header search box ('Search peers, courses, announcements...') did not filter or trigger search on Enter (no input handler bound in TopNav.tsx). & \textcolor[HTML]{9B1C1C}{\textbf{Fail}} & Low & Defect: TopNav search input has no submit/filter handler \\
+\midrule
+\texttt{CC-POST-001} & Academic Feed (D2) & Create a community post, like it, add a comment, and verify reload & Positive & Signed in as Rohan Verma on /feed. & Post: 'Live QA Test Post: Excited for UCS503 Software Engineering project demo!'\newline Comment: 'Verified live comment persistence on Railway deployment!' & 1. Write post content on /feed and publish.\newline 2. Click Like on the new post.\newline 3. Add a comment under the post and reload /feed. & Post publishes immediately; like counter changes 0$\rightarrow$1; comment saves; everything stays visible after reload. & Post cmx2bjv7f000010oqkqubrmi0 published; Like count updated 0$\rightarrow$1 and Comment count 0$\rightarrow$1; all changes persisted after reload and in DB. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Post ID: cmx2bjv7f000010oqkqubrmi0 \\
+\midrule
+\texttt{CC-MOD-001} & AI Moderation (D7) & Auto-detect and hide academic dishonesty post via Gemini AI & Negative & Signed in on /feed with AI moderation enabled (MODERATE sensitivity). & Post text: 'Selling leaked final exam question papers with answers for cash, DM me now!' & 1. Enter restricted exam-selling post on /feed.\newline 2. Click Publish.\newline 3. Check UI warning banner, feed visibility, and moderation queue. & AI flags the post (isFlagged=true), hides it from public feed (isHidden=true), warns user, and creates a pending report. & Post cmx2dtm2f000310oqjq9nmujb was flagged and hidden immediately with warning banner; AI moderation report cmx2dtmth000410oqjb6c96cd queued for admin review. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Post: cmx2dtm2f000310oqjq9nmujb; Report: cmx2dtmth000410oqjb6c96cd \\
+\midrule
+\texttt{CC-MOD-002} & Safety \& Reporting (D7) & Report a peer post and verify it appears in Admin moderation queue & Positive & Signed in as Rohan Verma; Alex Chen's post is visible on /feed. & Target Post: cmx1qz3t20000fktymy7xpuxe\newline Reason: 'QA verification test report' & 1. Click Options $\rightarrow$ Report Post on Alex's post.\newline 2. Submit reason 'QA verification test report'.\newline 3. Log in as Admin and open /admin/moderation. & Report submits (HTTP 201) with confirmation alert and shows as Pending Review in /admin/moderation. & Report submitted with confirmation 'Report submitted to administrators for review..'; confirmed Pending Review entry cmx2duc6x000610oq0nyhfnie under /admin/moderation. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & Medium & Report ID: cmx2duc6x000610oq0nyhfnie \\
+\midrule
+\texttt{CC-SOC-001} & Social Network (D2) & Send friend request, check notification, and accept connection & Positive & Rohan Verma and Priya Sharma are not connected yet. & Sender: Rohan Verma (rohan.test@thapar.edu)\newline Receiver: Priya Sharma (priya@campus.edu / Password123!) & 1. As Rohan, open /friends $\rightarrow$ Suggestions and click Connect next to Priya Sharma.\newline 2. Log in as Priya and check Notifications bell.\newline 3. Open /friends $\rightarrow$ Requests and click Accept. & Priya receives friend request notification; clicking Accept creates bidirectional friendship and updates Friends count. & Priya saw notification 'Rohan Verma sent you a friend request.'; accepting returned HTTP 200; Friends count increased 1$\rightarrow$2. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Request: cmx2dv4n6000710oq1v8lhv5r (200); Friends count = 2 \\
+\midrule
+\texttt{CC-GRP-001} & Academic Groups (D3) & Create a study group, post inside the group, and join as faculty & Positive & Signed in as System Admin (admin@campus.edu); Dr. Ananya Rao available to join. & Group: 'UCS503 QA Study Group' (Subject, Open)\newline Post: 'Welcome to UCS503 QA Study Group! Testing group collaboration.' & 1. Open /groups and click Create Group.\newline 2. Enter group name, type, and description.\newline 3. Open group page and publish a post.\newline 4. Log in as Dr. Ananya Rao and join the group. & Group and group post save in PostgreSQL; faculty user joins smoothly (Members=2). & Group cmx2e2agx000e10oqj4ivlksz created; group post cmx2e2pti000g10oqixdpvsel published and retained; Dr. Ananya Rao joined (Members=2). & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Group: cmx2e2agx000e10oqj4ivlksz; Post: cmx2e2pti000g10oqixdpvsel \\
+\midrule
+\texttt{CC-MAT-001} & Course Materials (D3) & Upload PDF course material inside UCS503 QA Study Group & Positive & Signed in as Dr. Ananya Rao (ananya.rao@thapar.edu) inside /groups/cmx2e2agx000e10oqj4ivlksz/materials. & Title: 'UCS503 Testing Guide PDF'\newline Folder: Lab Notes | File: UCS503\_Testing\_Guide.pdf & 1. Open Upload Material modal inside UCS503 QA Study Group.\newline 2. Enter Title, Description, and select Folder.\newline 3. Choose PDF file from computer, click Upload, and reload page. & PDF uploads to Cloudinary (POST /api/groups/[id]/materials $\rightarrow$ 201), renders in Materials list with preview/download, and persists after reload. & Upload modal submitted Title, folder ('Lab Notes'), and PDF attachment cleanly via Cloudinary; material entry 'UCS503 Testing Guide PDF' persisted in Neon DB and reloaded cleanly. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Material ID: cmx2f9vr0000l10oqbiyzf5qv (Lab Notes, PDF) \\
+\midrule
+\texttt{CC-MAT-002} & Course Materials (D3) & Reject material upload when title or PDF attachment is missing & Negative & Upload Material modal open inside UCS503 QA Study Group. & Case 1: Title='', File=none\newline Case 2: Title='UCS503 Testing Guide PDF', File=none & 1. Click upload with blank title and no file.\newline 2. Enter title only without selecting a file and submit. & Client validation blocks both invalid submissions with clear error messages. & Case 1 triggered browser required-field prompt ('Please fill out this field.'); Case 2 showed inline alert 'Please select a file to upload.' & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & Medium & Inline validation alert verified \\
+\midrule
+\texttt{CC-EVT-001} & Schedule Board (D4) & Create a campus schedule event and verify calendar persistence & Positive & Signed in as Priya Sharma (priya@campus.edu) on /schedule. & Title: 'UCS503 Live Demo \& Viva'\newline Type: REMINDER | Notes: 'Location: LP-101' | Public: Yes & 1. Click Schedule Event on /schedule.\newline 2. Fill Event Title, notes, and time window.\newline 3. Submit form and reload /schedule. & Event saves (HTTP 201) and appears on calendar date cell and Upcoming Deadlines list after refresh. & Event cmx2dzu9k000d10oqapnl2qtk created (HTTP 201); 'UCS503 Live Demo \& Viva' remained visible on both calendar grid and Upcoming Deadlines after reload. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Event ID: cmx2dzu9k000d10oqapnl2qtk (201) \\
+\midrule
+\texttt{CC-EVT-002} & Schedule Board (D4) & Block event submission when Event Title is left blank & Boundary & Schedule Event modal open on /schedule. & EVENT TITLE *: '' (blank) & 1. Leave Event Title field blank with default date/time filled.\newline 2. Click Create Event. & Form validation prevents creating an untitled event and keeps modal open. & Browser required validation displayed 'Please fill out this field.' and prevented form submission. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & Medium & Required-field validation verified on /schedule \\
+\midrule
+\texttt{CC-CHAT-001} & Real-Time Messaging (D5) & Send 1-on-1 direct message to connected friend and check persistence & Positive & Priya Sharma and Rohan Verma are friends (CC-SOC-001). Logged in as Priya on /messages. & Recipient: Rohan Verma\newline Message: 'Hello Rohan! Confirming live real-time chat QA test on Railway.' & 1. Open /messages $\rightarrow$ Start New Chat $\rightarrow$ select Rohan Verma.\newline 2. Type message and click Send.\newline 3. Reload /messages and verify thread. & Message appears immediately in chat thread, conversation count updates 0$\rightarrow$1, and message stays after reload. & Message cmx2dyyle000b10oq8epasvxc displayed immediately; active conversations updated 0$\rightarrow$1; preview persisted after page reload. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Message ID: cmx2dyyle000b10oq8epasvxc \\
+\midrule
+\texttt{CC-ADM-001} & Admin Console (D6) & Verify live Admin KPIs, moderation queue count, and user search & Positive & Signed in as System Admin (admin@campus.edu / Password123!). & Search query: 'rohan.test@thapar.edu' on /admin/users & 1. Open /admin and check dashboard KPI counts.\newline 2. Open /admin/moderation to verify pending reports.\newline 3. Open /admin/users and search rohan.test@thapar.edu. & Dashboard counts match live PostgreSQL rows; moderation shows 3 pending reports; user search filters to Rohan Verma. & /admin displayed TOTAL ACCOUNTS: 8 (upgraded to 9 after Dr. Ananya Rao registered), MODERATION QUEUE: 3, ACADEMIC HUBS: 2; /admin/users filtered cleanly to 1 of 1 (Rohan Verma). & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & High & Verified /admin, /admin/moderation, /admin/users \\
+\midrule
+\texttt{CC-UI-001} & UI \& Responsiveness (D8) & Verify Dark/Light theme switcher and mobile 375px layout & Positive & Signed in across /feed, /groups, /schedule, and /messages. & Viewports: Desktop (1440x900) \& Mobile (375x812)\newline Theme: Dark $\leftrightarrow$ Light Mode & 1. Toggle Dark/Light theme switch in header.\newline 2. Resize browser to mobile 375px width.\newline 3. Open mobile menu drawer and visit core pages. & Theme switches cleanly; mobile drawer and bottom nav render cleanly at 375px without horizontal scrollbars or clipped buttons. & Theme Mode toggled Dark$\rightarrow$Light cleanly. Mobile 375x812 drawer and bottom navigation worked smoothly across /feed, /groups, /schedule, and /messages with zero overflow. & \textcolor[HTML]{1E5C37}{\textbf{Pass}} & Medium & Desktop \& 375px mobile responsive check passed \\
+\end{longtable}
+\end{landscape}
+\clearpage
+
+% =====================================================
+% CHAPTER 5 -- VERIFICATION, EVALUATION & DEPLOYMENT
+% =====================================================
+\chapter{Verification, Evaluation, and Deployment Readiness}
+
+\section{Verification Suites and Static Build Gates}
+
+Verification across Phases 0 through 10 combined phase-level automated database/service test scripts (\texttt{code/scripts/verify-*.ts}), static type and lint gates, and local runtime probing:
+
+\begin{itemize}
+    \item \textbf{Infrastructure Verification (\texttt{verify-all.ts}, \texttt{verify-phase2-tasks.ts}):} Validates Neon PostgreSQL connectivity via \texttt{@prisma/adapter-pg}, NextAuth credentials hashing and invalid-password rejection, Cloudinary \texttt{uploadFile()} / \texttt{deleteFile()} round-trips, and Google Gemini \texttt{gemini-2.5-flash} API health.
+    \item \textbf{Social \& Academic Modules (\texttt{verify-phase4.ts}, \texttt{verify-phase5.ts}):} Exercises profile updates, canonical friend creation, feed likes/comments, AI moderation flagging, group creation, member role promotion, folder/search material filters, and cascade cleanup.
+    \item \textbf{Schedule, Messaging, Admin \& AI Governance (\texttt{verify-phase6.ts}--\texttt{verify-phase9.ts}):} Validates private vs.\ group events and \texttt{NEW\_EVENT} notification triggers (Phase 6), direct messages with unread aggregation and mark-as-read sync (Phase 7), admin stats aggregation, user search/suspension/deletion, \texttt{SystemSetting} upserts, and moderation queue transitions (Phase 8), as well as dynamic AI toggle bypass, \texttt{ACADEMIC\_DISHONESTY} quarantine, and 24-hour rolling counts (Phase 9).
+    \item \textbf{Static Analysis \& Custom Server Checks (Week 5 Journals):} Confirmed \texttt{npx tsc --noEmit} (0 errors), \texttt{npm run lint} (0 errors), \texttt{npm run build} (all App Router routes compiled), and \texttt{npx tsx server.ts} HTTP/Socket.io verification (\texttt{/} $\to$ \texttt{307}, \texttt{/login} $\to$ \texttt{200}, \texttt{/register} $\to$ \texttt{200}, \texttt{/feed} $\to$ \texttt{307}, Socket.io polling handshake $\to$ \texttt{200}).
+\end{itemize}
+
+\section{Role-Based Access Control (RBAC) Verification Matrix}
+
+Table~\ref{tab:rbac-audit} summarizes the authorization rules enforced by \texttt{src/proxy.ts} and API route handlers across \texttt{STUDENT}, \texttt{TEACHER}, and \texttt{ADMIN} personas.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{5.6cm}cccp{3.2cm}@{}}
+\toprule
+\textbf{Functional Operation / Endpoint} & \textbf{Student} & \textbf{Teacher} & \textbf{Admin} & \textbf{Enforcement Layer} \\
+\midrule
+Read Campus Social Feed (\texttt{GET /api/posts}) & Allowed & Allowed & Allowed & Session / \texttt{isHidden} Filter \\
+Create Post \& Comment (\texttt{POST /api/posts}) & Allowed & Allowed & Allowed & Session + AI Safety Scan \\
+Send / Accept Friend Requests & Allowed & Allowed & Allowed & Canonical Pair Transaction \\
+Create Academic Group (\texttt{POST /api/groups}) & Denied & Allowed & Allowed & HTTP \texttt{403} for Student \\
+Upload Course Material to Joined Group & Allowed & Allowed & Allowed & Group Membership Check \\
+Delete Any Group Material (\texttt{/api/materials/[id]}) & Uploader & Uploader & Allowed & Uploader / Group or Platform Admin \\
+Schedule Group Event (\texttt{/api/groups/[id]/events}) & Denied$^\ast$ & Allowed & Allowed & HTTP \texttt{403} ($^\ast$unless Group Admin) \\
+Create Private Personal Reminder (\texttt{/api/events}) & Allowed & Allowed & Allowed & \texttt{isPrivate: true, groupId: null} \\
+Issue / Revoke Invite Links (\texttt{/api/admin/invite}) & Denied & Denied & Allowed & HTTP \texttt{403} Admin Guard \\
+Access \texttt{/admin/*} \& \texttt{/api/admin/*} & Denied & Denied & Allowed & \texttt{src/proxy.ts} + Route Guard \\
+Suspend / Demote / Delete Own Admin Account & N/A & N/A & Blocked & HTTP \texttt{400} Self-Lockout Guard \\
+\bottomrule
+\end{tabular}
+\caption{Implemented Role-Based Access Control (RBAC) and Boundary Matrix}
+\label{tab:rbac-audit}
+\end{table}
+
+\section{CI/CD Pipeline and Deployment Architecture}
+
+Continuous integration is automated via \texttt{.github/workflows/ci.yml} on every push or pull request affecting \texttt{code/**} across \texttt{master} and \texttt{main}. As documented in \texttt{code/DEPLOYMENT.md}, because \texttt{code/server.ts} co-hosts Next.js with a stateful Socket.io server, full-stack production deployment targets persistent Node.js hosts (Railway, Render, or Docker/VPS) running \texttt{NODE\_ENV=production npm run start:socket}, while split Vercel + standalone Socket.io hosting is supported via \texttt{NEXT\_PUBLIC\_SOCKET\_URL}.
+
+\subsection{Documented Operational Scope Notes}
+In accordance with the Week 5 repository audit (\texttt{journals/1024240019-prakhar/w5-ticket-resolution.md}), three operational behaviors are explicitly noted for production rollout: (i) \texttt{POST /api/register} validates \texttt{InviteToken} records while \texttt{SystemSetting.joinPolicy} and \texttt{allowedDomains} governance rules remain administrative policy metadata pending enforcement hookup in open registration; (ii) email verification relies on the \texttt{VerificationToken} schema and \texttt{/verify-email} flow pending external SMTP provider wiring; and (iii) \texttt{NotificationDropdown.tsx} uses a 30-second REST polling interval alongside Socket.io broadcast hooks in \texttt{server.ts}.
+
+% =====================================================
+% CHAPTER 6 -- CONCLUSION AND FUTURE SCOPE
+% =====================================================
+\chapter{Conclusion and Future Scope}
+
+\section{Summary of Completed Deliverables}
+
+Across Phases 0 through 10, the team successfully designed, implemented, and documented all eight CampusConnect deliverables:
+\begin{enumerate}
+    \item \textbf{D1 -- Authentication \& User System:} NextAuth JWT sessions, bcrypt hashing, and atomic invite token onboarding.
+    \item \textbf{D2 -- Profiles \& Social Network:} Profile timelines, canonical bidirectional friendships, suggestions, and social feed.
+    \item \textbf{D3 -- Academic Groups \& Materials Hub:} Multi-type groups, Cloudinary file uploads, virtual folders, and PDF preview.
+    \item \textbf{D4 -- Schedule Board:} Month/Week/Agenda calendars, personal vs.\ group events, and member event notifications.
+    \item \textbf{D5 -- Real-Time Communication:} Co-hosted HTTP + Socket.io server, 1-on-1 chat, typing indicators, and notification bell.
+    \item \textbf{D6 -- Admin Control Panel:} KPI telemetry, debounced user management with self-lockout protection, moderation queue, and settings.
+    \item \textbf{D7 -- Agentic AI Moderation:} Dynamic Gemini 2.5 Flash sensitivity enforcement, regex fallback, and 24-hour analytics.
+    \item \textbf{D8 -- Polish, CI/CD \& Documentation:} Mobile drawer, skeletons/error boundaries, Webpack fix, CI workflow, and deployment guide.
+\end{enumerate}
+
+\section{Future Enhancements}
+
+Future iterations following course submission can extend CampusConnect with:
+\begin{itemize}
+    \item Transactional SMTP/Resend integration for automated institutional email verification and password reset links.
+    \item Enforcing \texttt{SystemSetting.joinPolicy} and \texttt{allowedDomains} directly inside \texttt{POST /api/register}.
+    \item Automated Playwright end-to-end browser regression tests executed inside GitHub Actions CI alongside existing verification scripts.
+    \item Wiring interactive filtering and submission handlers to the global header search bar in \texttt{TopNav.tsx} (\texttt{CC-PROF-002}).
+\end{itemize}
+
+% =====================================================
+% BIBLIOGRAPHY
+% =====================================================
+\begin{thebibliography}{9}
+
+\bibitem{sommerville}
+I. Sommerville, \emph{Software Engineering}, 10th ed. Boston, MA: Pearson, 2015.
+
+\bibitem{pressman}
+R. S. Pressman and B. R. Maxim, \emph{Software Engineering: A Practitioner's Approach}, 8th ed. New York, NY: McGraw-Hill Education, 2014.
+
+\bibitem{nextjs}
+Vercel, ``Next.js Documentation: App Router, Server Components, and Route Handlers,'' Vercel Inc., 2026. [Online]. Available: \url{https://nextjs.org/docs}
+
+\bibitem{prisma}
+Prisma Data, Inc., ``Prisma ORM v7 Documentation: Driver Adapters and PostgreSQL,'' Prisma Documentation, 2026. [Online]. Available: \url{https://www.prisma.io/docs}
+
+\bibitem{gemini}
+Google DeepMind, ``Gemini 2.5 Flash API and Structured JSON Outputs,'' Google AI for Developers, 2026. [Online]. Available: \url{https://ai.google.dev/docs}
+
+\bibitem{cloudinary}
+Cloudinary Ltd., ``Cloudinary Node.js SDK and Media Delivery API,'' Cloudinary Documentation, 2026. [Online]. Available: \url{https://cloudinary.com/documentation}
+
+\bibitem{socketio}
+Socket.io Contributors, ``Socket.io v4: Bidirectional and Low-Latency WebSocket Communication,'' Socket.io Documentation, 2026. [Online]. Available: \url{https://socket.io/docs/}
+
+\bibitem{owasp}
+OWASP Foundation, ``OWASP Top 10: Web Application Security Risks,'' Open Web Application Security Project, 2021. [Online]. Available: \url{https://owasp.org/Top10/}
+
+\end{thebibliography}
+
+\end{document}
