@@ -7,15 +7,11 @@ import {
   FileText,
   UploadCloud,
   Search,
-  Filter,
   ArrowLeft,
   Eye,
   Download,
   Trash2,
   Folder,
-  MessageSquare,
-  Users,
-  Calendar,
   FileSpreadsheet,
   Presentation,
   Archive,
@@ -25,6 +21,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { FileUploader } from "@/components/materials/FileUploader";
 import { PdfViewerModal } from "@/components/materials/PdfViewerModal";
+import { GroupSubNav } from "@/components/groups/GroupSubNav";
 import { formatDate } from "@/lib/utils";
 
 interface MaterialItem {
@@ -170,40 +167,11 @@ export default function GroupMaterialsPage({
           </Button>
         </div>
 
-        {/* Sub-navigation Tabs */}
-        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
-          <Link
-            href={`/groups/${groupId}`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <MessageSquare className="w-4 h-4" />
-            Group Feed
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/materials`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm"
-          >
-            <FileText className="w-4 h-4" />
-            Course Materials ({materials.length})
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/schedule`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <Calendar className="w-4 h-4" />
-            Schedule
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/members`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <Users className="w-4 h-4" />
-            Members
-          </Link>
-        </div>
+        <GroupSubNav
+          groupId={groupId}
+          activeTab="materials"
+          materialsCount={materials.length}
+        />
       </div>
 
       {/* Filter Chips & Search Bar */}

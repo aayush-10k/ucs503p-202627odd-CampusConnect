@@ -214,21 +214,22 @@ export function CalendarView({
 
       {/* VIEW: Month View */}
       {viewMode === "month" && (
-        <div className="flex-1 flex flex-col">
-          {/* Days of Week Header */}
-          <div className="grid grid-cols-7 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 text-center py-2.5">
-            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((dayName) => (
-              <span
-                key={dayName}
-                className="text-[11px] font-bold text-slate-400 uppercase tracking-wider"
-              >
-                {dayName}
-              </span>
-            ))}
-          </div>
+        <div className="flex-1 flex flex-col overflow-x-auto">
+          <div className="min-w-[640px] flex-1 flex flex-col">
+            {/* Days of Week Header */}
+            <div className="grid grid-cols-7 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 text-center py-2.5">
+              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((dayName) => (
+                <span
+                  key={dayName}
+                  className="text-[11px] font-bold text-slate-400 uppercase tracking-wider"
+                >
+                  {dayName}
+                </span>
+              ))}
+            </div>
 
-          {/* Month Calendar Grid */}
-          <div className="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-slate-100 dark:divide-slate-800/80 min-h-[500px]">
+            {/* Month Calendar Grid */}
+            <div className="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-slate-100 dark:divide-slate-800/80 min-h-[500px]">
             {monthDays.map((day) => {
               const dayEvents = getEventsForDay(day);
               const isCurrentMonth = isSameMonth(day, monthStart);
@@ -299,6 +300,7 @@ export function CalendarView({
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
       )}

@@ -11,12 +11,12 @@ import {
   AlertTriangle,
   ArrowRight,
   RefreshCw,
-  Loader2,
   Clock,
 } from "lucide-react";
 import { AdminSubNav } from "@/components/admin/AdminSubNav";
 import { Button } from "@/components/ui/Button";
 import { timeAgo, getInitials } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 interface StatsData {
   stats: {
@@ -134,9 +134,23 @@ export default function AdminOverviewPage() {
       )}
 
       {isLoading ? (
-        <div className="py-20 flex flex-col items-center justify-center space-y-4">
-          <Loader2 className="w-8 h-8 animate-spin text-rose-600" />
-          <p className="text-sm font-medium text-slate-500">Loading system metrics...</p>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="p-5 rounded-2xl bg-white dark:bg-[#0E131F] border border-slate-200/80 dark:border-slate-800/80 space-y-3"
+              >
+                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-8 w-16" />
+                <Skeleton className="h-3 w-36" />
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Skeleton className="h-72 rounded-2xl" />
+            <Skeleton className="h-72 rounded-2xl" />
+          </div>
         </div>
       ) : stats ? (
         <>

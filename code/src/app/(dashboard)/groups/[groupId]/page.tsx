@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { CreatePostBox } from "@/components/feed/CreatePostBox";
 import { PostCard, PostItem } from "@/components/feed/PostCard";
 import { GroupCardData } from "@/components/groups/GroupCard";
+import { GroupSubNav } from "@/components/groups/GroupSubNav";
 
 export default function GroupDetailsPage({
   params,
@@ -229,40 +230,12 @@ export default function GroupDetailsPage({
           </div>
         </div>
 
-        {/* Group Sub-navigation Tabs */}
-        <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
-          <Link
-            href={`/groups/${groupId}`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm"
-          >
-            <MessageSquare className="w-4 h-4" />
-            Group Feed
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/materials`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <FileText className="w-4 h-4" />
-            Course Materials ({group._count?.materials || 0})
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/schedule`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <Calendar className="w-4 h-4" />
-            Schedule
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/members`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <Users className="w-4 h-4" />
-            Members ({group._count?.members || 1})
-          </Link>
-        </div>
+        <GroupSubNav
+          groupId={groupId}
+          activeTab="feed"
+          materialsCount={group._count?.materials || 0}
+          membersCount={group._count?.members || 1}
+        />
       </div>
 
       {/* Main Content Grid: Feed (Left) & Group Widgets (Right) */}

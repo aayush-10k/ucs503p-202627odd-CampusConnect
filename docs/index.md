@@ -229,9 +229,9 @@ All system modeling diagrams and project reports adhere to publication and acade
 | :--- | :--- | :--- | :--- |
 | **Phase 1: Inception** | Project Ideation, Requirement Gathering, Tech Stack Definition, Repository & Git Pipeline Setup | Aug 03 – Aug 23, 2026 | **Completed** |
 | **Phase 2: Requirements & Modeling** | LaTeX Proposal Document, UML Use Case Model, 3-Level DFDs, ER Diagram, Master Gantt Chart | Aug 24 – Sep 06, 2026 | **Completed** |
-| **Phase 3: Prototype & Evaluation** | Full-Stack Prototype Implementation (v0.3), Real-Time Chat, Gemini AI Moderation, Evaluation Deck | Sep 07 – Sep 20, 2026 | **Active Milestone** |
-| **Phase 4: Advanced Capabilities** | Multi-Media Cloudinary Integration, End-to-End Notification System, Advanced Course Analytics | Sep 21 – Oct 25, 2026 | Upcoming |
-| **Phase 5: Final Delivery** | Security Hardening, Production Deployment, Final Academic Report, and Project Defense Deck | Oct 26 – Nov 25, 2026 | Upcoming |
+| **Phase 3: Prototype & Evaluation** | Full-Stack Prototype Implementation (v0.3), Real-Time Chat, Gemini AI Moderation, Evaluation Deck | Sep 07 – Sep 20, 2026 | **Completed** |
+| **Phase 4: Advanced Capabilities** | Multi-Media Cloudinary Integration, End-to-End Notification System, Admin Panel, Dynamic AI Safety | Sep 21 – Oct 25, 2026 | **Completed** |
+| **Phase 5: Final Delivery** | Responsive Polish, Skeletons & Error Boundaries, CI/CD Workflow, Production Readiness, Final Report | Oct 26 – Nov 25, 2026 | **In Progress** |
 
 ---
 

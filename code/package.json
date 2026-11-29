@@ -7,6 +7,7 @@
     "dev:socket": "tsx server.ts",
     "build": "next build --webpack",
     "start": "next start",
+    "start:socket": "tsx server.ts",
     "lint": "eslint src"
   },
   "prisma": {

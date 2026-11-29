@@ -1,0 +1,57 @@
+name: CampusConnect CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "code/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches:
+      - master
+      - main
+    paths:
+      - "code/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: "code/package-lock.json"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        env:
+          DATABASE_URL: "postgresql://ci:ci@localhost:5432/campusconnect"
+        run: npx prisma generate
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Production Next.js build
+        env:
+          DATABASE_URL: "postgresql://ci:ci@localhost:5432/campusconnect"
+          NEXTAUTH_SECRET: "ci-build-placeholder-secret-32-chars-min"
+          NEXTAUTH_URL: "http://localhost:3000"
+        run: npm run build

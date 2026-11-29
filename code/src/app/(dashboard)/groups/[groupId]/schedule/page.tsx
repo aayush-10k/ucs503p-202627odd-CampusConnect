@@ -4,12 +4,8 @@ import React, { use, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import {
-  Calendar as CalendarIcon,
   Plus,
   ArrowLeft,
-  FileText,
-  Users,
-  MessageSquare,
   Shield,
   Lock,
   Globe,
@@ -18,6 +14,7 @@ import { Button } from "@/components/ui/Button";
 import { CalendarView } from "@/components/schedule/CalendarView";
 import { EventModal, EventItem } from "@/components/schedule/EventModal";
 import { GroupCardData } from "@/components/groups/GroupCard";
+import { GroupSubNav } from "@/components/groups/GroupSubNav";
 
 export default function GroupSchedulePage({
   params,
@@ -157,40 +154,13 @@ export default function GroupSchedulePage({
             )}
           </div>
 
-          {/* Group Tabs Subnavigation */}
-          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
-            <Link
-              href={`/groups/${groupId}`}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              <MessageSquare className="w-4 h-4" />
-              Group Feed
-            </Link>
-
-            <Link
-              href={`/groups/${groupId}/materials`}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              <FileText className="w-4 h-4" />
-              Course Materials ({group._count?.materials || 0})
-            </Link>
-
-            <Link
-              href={`/groups/${groupId}/schedule`}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs"
-            >
-              <CalendarIcon className="w-4 h-4" />
-              Schedule ({events.length})
-            </Link>
-
-            <Link
-              href={`/groups/${groupId}/members`}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              <Users className="w-4 h-4" />
-              Members ({group._count?.members || 1})
-            </Link>
-          </div>
+          <GroupSubNav
+            groupId={groupId}
+            activeTab="schedule"
+            materialsCount={group._count?.materials || 0}
+            eventsCount={events.length}
+            membersCount={group._count?.members || 1}
+          />
         </div>
       )}
 

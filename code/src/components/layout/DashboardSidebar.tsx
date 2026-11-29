@@ -4,35 +4,17 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import {
-  Home,
-  Users,
-  BookOpen,
-  FolderArchive,
-  Calendar,
-  MessageSquare,
-  User as UserIcon,
-  ShieldAlert,
-  LogOut,
-} from "lucide-react";
+import { LogOut } from "lucide-react";
 import { cn, getInitials } from "@/lib/utils";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { getDashboardNavItems } from "@/components/layout/navItems";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
   const { data: session } = useSession();
   const user = session?.user;
 
-  const navItems = [
-    { label: "Community Feed", href: "/feed", icon: Home },
-    { label: "Friends & Peers", href: "/friends", icon: Users },
-    { label: "Academic Groups", href: "/groups", icon: BookOpen },
-    { label: "Course Materials", href: "/materials", icon: FolderArchive },
-    { label: "Schedule Board", href: "/schedule", icon: Calendar },
-    { label: "Direct Messages", href: "/messages", icon: MessageSquare },
-    ...(user?.id ? [{ label: "My Profile", href: `/profile/${user.id}`, icon: UserIcon }] : []),
-    ...(user?.role === "ADMIN" ? [{ label: "Admin Control", href: "/admin", icon: ShieldAlert }] : []),
-  ];
+  const navItems = getDashboardNavItems(user?.id, user?.role);
 
   return (
     <aside className="hidden md:flex flex-col w-64 shrink-0 border-r border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0B0F19] min-h-[calc(100vh-4rem)] p-4 justify-between">

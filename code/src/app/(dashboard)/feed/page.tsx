@@ -7,14 +7,12 @@ import { CreatePostBox } from "@/components/feed/CreatePostBox";
 import { PostCard, PostItem } from "@/components/feed/PostCard";
 import {
   Sparkles,
-  Loader2,
   Users,
   ShieldCheck,
-  TrendingUp,
   UserPlus,
 } from "lucide-react";
 import { getInitials } from "@/lib/utils";
-import { Button } from "@/components/ui/Button";
+import { PostCardSkeleton } from "@/components/ui/Skeleton";
 
 interface PeerSuggestion {
   id: string;
@@ -109,9 +107,10 @@ export default function FeedPage() {
           </div>
 
           {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-16 gap-3">
-              <Loader2 className="w-8 h-8 animate-spin text-rose-600" />
-              <p className="text-xs text-slate-400">Loading campus posts...</p>
+            <div className="space-y-4">
+              <PostCardSkeleton />
+              <PostCardSkeleton />
+              <PostCardSkeleton />
             </div>
           ) : posts.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 p-12 text-center bg-white/60 dark:bg-slate-900/60 space-y-3">

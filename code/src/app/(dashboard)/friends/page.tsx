@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Users, UserPlus, UserCheck, Clock, Search, Loader2, Sparkles, X } from "lucide-react";
+import { Users, UserPlus, UserCheck, Clock, Search, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { getInitials } from "@/lib/utils";
+import { CardGridSkeleton } from "@/components/ui/Skeleton";
 
 interface FriendUser {
   id: string;
@@ -228,9 +229,7 @@ export default function FriendsPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center min-h-[40vh]">
-          <Loader2 className="w-8 h-8 animate-spin text-rose-600" />
-        </div>
+        <CardGridSkeleton count={6} />
       ) : (
         <>
           {/* TAB 1: FRIENDS */}

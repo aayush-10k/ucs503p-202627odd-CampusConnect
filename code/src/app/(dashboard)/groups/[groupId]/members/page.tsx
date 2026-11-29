@@ -9,16 +9,13 @@ import {
   UserPlus,
   Search,
   Shield,
-  ShieldAlert,
   Trash2,
-  Check,
   X,
-  MessageSquare,
-  FileText,
-  Calendar,
   AlertCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { GroupSubNav } from "@/components/groups/GroupSubNav";
+import { CardGridSkeleton } from "@/components/ui/Skeleton";
 
 interface GroupMemberData {
   id: string;
@@ -186,40 +183,11 @@ export default function GroupMembersPage({
           )}
         </div>
 
-        {/* Sub-navigation Tabs */}
-        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
-          <Link
-            href={`/groups/${groupId}`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <MessageSquare className="w-4 h-4" />
-            Group Feed
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/materials`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <FileText className="w-4 h-4" />
-            Course Materials
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/schedule`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <Calendar className="w-4 h-4" />
-            Schedule
-          </Link>
-
-          <Link
-            href={`/groups/${groupId}/members`}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm"
-          >
-            <Users className="w-4 h-4" />
-            Members ({members.length})
-          </Link>
-        </div>
+        <GroupSubNav
+          groupId={groupId}
+          activeTab="members"
+          membersCount={members.length}
+        />
       </div>
 
       {/* Search and Member Directory */}
@@ -241,6 +209,19 @@ export default function GroupMembersPage({
         </div>
 
         {/* Member cards grid */}
+        {isLoading ? (
+          <CardGridSkeleton count={6} />
+        ) : filteredMembers.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 p-12 text-center bg-white/50 dark:bg-slate-900/50 space-y-2">
+            <Users className="w-10 h-10 text-slate-300 mx-auto" />
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+              No members match your search
+            </p>
+            <p className="text-xs text-slate-400">
+              Try a different name, email, or department filter.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredMembers.map((m) => {
             const isSelf = m.user.id === currentUserId;
@@ -324,6 +305,7 @@ export default function GroupMembersPage({
             );
           })}
         </div>
+        )}
       </div>
 
       {/* Invite Member Modal */}

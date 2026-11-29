@@ -4,8 +4,9 @@ import React, { useEffect, useState, use } from "react";
 import { useSession } from "next-auth/react";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { EditProfileModal } from "@/components/profile/EditProfileModal";
-import { Loader2, MessageSquare } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { PostCard } from "@/components/feed/PostCard";
+import { ProfileSkeleton } from "@/components/ui/Skeleton";
 
 interface UserProfileData {
   id: string;
@@ -160,11 +161,7 @@ export default function ProfilePage({
   };
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-rose-600" />
-      </div>
-    );
+    return <ProfileSkeleton />;
   }
 
   if (!profile) {
