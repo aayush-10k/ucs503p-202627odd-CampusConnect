@@ -248,15 +248,21 @@ Weekly engineering ticket resolutions, debugging logs, and verification notes fo
 
 ---
 
-## 📅 Project Roadmap & Development Phases
+## 📅 Project Roadmap & Development Phases (Synced with Master Gantt Chart)
 
 | Phase | Milestone / Engineering Objectives | Timeline | Status |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Inception (Phases 0–1)** | Project Scaffold, Design Tokens, Prisma 7 Relational Schema & Neon DB Seed | Aug 03 – Sep 01, 2026 | **Completed** |
-| **Phase 2: Requirements & Modeling** | LaTeX Proposal, UML Diagrams (Use Case, Class, Activity, Sequence, Collaboration, Deployment), DFDs & ER | Aug 24 – Sep 06, 2026 | **Completed** |
-| **Phase 3: Prototype & Core Social (Phases 2–5)** | Core Libs, NextAuth RBAC & Invite Links, Profiles, Friends, AI-Moderated Feed, Groups & Materials Hub | Sep 07 – Sep 20, 2026 | **Completed** |
-| **Phase 4: Real-Time, Governance & AI (Phases 6–9)** | Academic Schedule Board, Socket.io Direct Messaging, Admin Panel & Dynamic Gemini AI Moderation | Sep 21 – Oct 29, 2026 | **Completed** |
-| **Phase 5: Final Delivery (Phase 10)** | Responsive Polish, Skeletons & Error Boundaries, CI/CD, Railway Deployment, Test Cases, W5 Journals & Final Report | Nov 19 – Nov 29, 2026 | **Completed** |
+| **Phase 0: Project Scaffold** | Next.js 16 + TypeScript + Tailwind CSS v4, Prisma 7 config, `.env.example`, `Makefile`, `next.config.ts`, `globals.css` | Aug 17 – Aug 28, 2026 | **Completed** |
+| **Phase 1: Database Schema (Prisma)** | Full PostgreSQL relational schema, initial migration & Neon DB seed (`prisma/seed.ts`) | Aug 28 – Sep 01, 2026 | **Completed** |
+| **Phase 2: Core Library Setup** | `prisma.ts`, NextAuth (`auth.ts`), type extensions, `cloudinary.ts`, `gemini.ts`, `utils.ts`, `socket.ts`, route guard | Sep 01 – Sep 06, 2026 | **Completed** |
+| **Phase 3: Auth & User System (D1)** | NextAuth API, Register API, Login/Register/Verify UI, `SessionProvider`, Invite Link system (`/join/[token]`) | Sep 10 – Sep 11, 2026 | **Completed** |
+| **Phase 4: Profiles & Social Network (D2)** | Dashboard shell, Profile page & API, Friend requests & suggestions, AI-moderated Social Feed | Sep 12 – Sep 13, 2026 | **Completed** |
+| **Phase 5: Groups & Course Materials (D3)** | Groups API & Hub (`SUBJECT`/`BATCH`/`LAB`/`CLUB`), Member management, Cloudinary Materials Hub & PDF viewer | Sep 14, 2026 | **Completed** |
+| **Phase 6: Schedule Board (D4)** | Events API, interactive `CalendarView` (Month/Week/Agenda) & `EventModal`, group event notifications | Oct 04 – Oct 06, 2026 | **Completed** |
+| **Phase 7: Real-Time Communication (D5)** | Custom HTTP + Socket.io `server.ts`, Messaging API & Chat UI, Notifications API & `NotificationDropdown` | Oct 07 – Oct 10, 2026 | **Completed** |
+| **Phase 8: Admin Control Panel (D6)** | Admin stats, user directory, moderation queue & settings APIs/pages, role guards & self-lockout protection | Oct 10 – Oct 25, 2026 | **Completed** |
+| **Phase 9: AI Agentic Moderation (D7)** | Pre-commit Gemini 2.5 Flash screening on posts/comments, `STRICT`/`MODERATE`/`LENIENT` tiers, 24h analytics | Oct 26 – Oct 29, 2026 | **Completed** |
+| **Phase 10: Polish & Deployment (D8)** | Responsive audit, skeletons & error boundaries, GitHub Actions CI, Railway deploy, docs sync & UAT verification | Nov 19 – Nov 29, 2026 | **Completed** |
 
 ---
 
