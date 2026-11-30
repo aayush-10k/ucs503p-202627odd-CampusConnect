@@ -454,10 +454,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#project-roadmap-development-phases" class="md-nav__link">
+  <a href="#project-roadmap-development-phases-synced-with-master-gantt-chart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📅 Project Roadmap &amp; Development Phases
+        📅 Project Roadmap &amp; Development Phases (Synced with Master Gantt Chart)
       
     </span>
   </a>
@@ -1514,7 +1514,7 @@
 <li><strong>Prakhar Saxena (<code>1024240019</code>):</strong> <a href="journals/1024240019-prakhar/">Journal Index</a> — <a href="journals/1024240019-prakhar/w1-ticket-resolution/">W1</a> • <a href="journals/1024240019-prakhar/w2-ticket-resolution/">W2</a> • <a href="journals/1024240019-prakhar/w3-ticket-resolution/">W3</a> • <a href="journals/1024240019-prakhar/w4-ticket-resolution/">W4</a> • <a href="journals/1024240019-prakhar/w5-ticket-resolution/">W5</a></li>
 </ul>
 <hr />
-<h2 id="project-roadmap-development-phases">📅 Project Roadmap &amp; Development Phases<a class="headerlink" href="#project-roadmap-development-phases" title="Permanent link">&para;</a></h2>
+<h2 id="project-roadmap-development-phases-synced-with-master-gantt-chart">📅 Project Roadmap &amp; Development Phases (Synced with Master Gantt Chart)<a class="headerlink" href="#project-roadmap-development-phases-synced-with-master-gantt-chart" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1526,32 +1526,68 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Phase 1: Inception (Phases 0–1)</strong></td>
-<td style="text-align: left;">Project Scaffold, Design Tokens, Prisma 7 Relational Schema &amp; Neon DB Seed</td>
-<td style="text-align: left;">Aug 03 – Sep 01, 2026</td>
+<td style="text-align: left;"><strong>Phase 0: Project Scaffold</strong></td>
+<td style="text-align: left;">Next.js 16 + TypeScript + Tailwind CSS v4, Prisma 7 config, <code>.env.example</code>, <code>Makefile</code>, <code>next.config.ts</code>, <code>globals.css</code></td>
+<td style="text-align: left;">Aug 17 – Aug 28, 2026</td>
 <td style="text-align: left;"><strong>Completed</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Phase 2: Requirements &amp; Modeling</strong></td>
-<td style="text-align: left;">LaTeX Proposal, UML Diagrams (Use Case, Class, Activity, Sequence, Collaboration, Deployment), DFDs &amp; ER</td>
-<td style="text-align: left;">Aug 24 – Sep 06, 2026</td>
+<td style="text-align: left;"><strong>Phase 1: Database Schema (Prisma)</strong></td>
+<td style="text-align: left;">Full PostgreSQL relational schema, initial migration &amp; Neon DB seed (<code>prisma/seed.ts</code>)</td>
+<td style="text-align: left;">Aug 28 – Sep 01, 2026</td>
 <td style="text-align: left;"><strong>Completed</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Phase 3: Prototype &amp; Core Social (Phases 2–5)</strong></td>
-<td style="text-align: left;">Core Libs, NextAuth RBAC &amp; Invite Links, Profiles, Friends, AI-Moderated Feed, Groups &amp; Materials Hub</td>
-<td style="text-align: left;">Sep 07 – Sep 20, 2026</td>
+<td style="text-align: left;"><strong>Phase 2: Core Library Setup</strong></td>
+<td style="text-align: left;"><code>prisma.ts</code>, NextAuth (<code>auth.ts</code>), type extensions, <code>cloudinary.ts</code>, <code>gemini.ts</code>, <code>utils.ts</code>, <code>socket.ts</code>, route guard</td>
+<td style="text-align: left;">Sep 01 – Sep 06, 2026</td>
 <td style="text-align: left;"><strong>Completed</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Phase 4: Real-Time, Governance &amp; AI (Phases 6–9)</strong></td>
-<td style="text-align: left;">Academic Schedule Board, Socket.io Direct Messaging, Admin Panel &amp; Dynamic Gemini AI Moderation</td>
-<td style="text-align: left;">Sep 21 – Oct 29, 2026</td>
+<td style="text-align: left;"><strong>Phase 3: Auth &amp; User System (D1)</strong></td>
+<td style="text-align: left;">NextAuth API, Register API, Login/Register/Verify UI, <code>SessionProvider</code>, Invite Link system (<code>/join/[token]</code>)</td>
+<td style="text-align: left;">Sep 10 – Sep 11, 2026</td>
 <td style="text-align: left;"><strong>Completed</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Phase 5: Final Delivery (Phase 10)</strong></td>
-<td style="text-align: left;">Responsive Polish, Skeletons &amp; Error Boundaries, CI/CD, Railway Deployment, Test Cases, W5 Journals &amp; Final Report</td>
+<td style="text-align: left;"><strong>Phase 4: Profiles &amp; Social Network (D2)</strong></td>
+<td style="text-align: left;">Dashboard shell, Profile page &amp; API, Friend requests &amp; suggestions, AI-moderated Social Feed</td>
+<td style="text-align: left;">Sep 12 – Sep 13, 2026</td>
+<td style="text-align: left;"><strong>Completed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 5: Groups &amp; Course Materials (D3)</strong></td>
+<td style="text-align: left;">Groups API &amp; Hub (<code>SUBJECT</code>/<code>BATCH</code>/<code>LAB</code>/<code>CLUB</code>), Member management, Cloudinary Materials Hub &amp; PDF viewer</td>
+<td style="text-align: left;">Sep 14, 2026</td>
+<td style="text-align: left;"><strong>Completed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 6: Schedule Board (D4)</strong></td>
+<td style="text-align: left;">Events API, interactive <code>CalendarView</code> (Month/Week/Agenda) &amp; <code>EventModal</code>, group event notifications</td>
+<td style="text-align: left;">Oct 04 – Oct 06, 2026</td>
+<td style="text-align: left;"><strong>Completed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 7: Real-Time Communication (D5)</strong></td>
+<td style="text-align: left;">Custom HTTP + Socket.io <code>server.ts</code>, Messaging API &amp; Chat UI, Notifications API &amp; <code>NotificationDropdown</code></td>
+<td style="text-align: left;">Oct 07 – Oct 10, 2026</td>
+<td style="text-align: left;"><strong>Completed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 8: Admin Control Panel (D6)</strong></td>
+<td style="text-align: left;">Admin stats, user directory, moderation queue &amp; settings APIs/pages, role guards &amp; self-lockout protection</td>
+<td style="text-align: left;">Oct 10 – Oct 25, 2026</td>
+<td style="text-align: left;"><strong>Completed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 9: AI Agentic Moderation (D7)</strong></td>
+<td style="text-align: left;">Pre-commit Gemini 2.5 Flash screening on posts/comments, <code>STRICT</code>/<code>MODERATE</code>/<code>LENIENT</code> tiers, 24h analytics</td>
+<td style="text-align: left;">Oct 26 – Oct 29, 2026</td>
+<td style="text-align: left;"><strong>Completed</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 10: Polish &amp; Deployment (D8)</strong></td>
+<td style="text-align: left;">Responsive audit, skeletons &amp; error boundaries, GitHub Actions CI, Railway deploy, docs sync &amp; UAT verification</td>
 <td style="text-align: left;">Nov 19 – Nov 29, 2026</td>
 <td style="text-align: left;"><strong>Completed</strong></td>
 </tr>
@@ -1582,7 +1618,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 04:23:43 UTC">November 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 04:40:03 UTC">November 30, 2026</span>
   </span>
 
     
