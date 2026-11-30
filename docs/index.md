@@ -1,19 +1,20 @@
 ![Tiet Logo](assets/tiet-logo.svg){ .tiet-logo }
 
-**UCS503: Software Engineering (Project)**  
+**UCS503P: Software Engineering (Project)**  
 **Thapar Institute of Engineering & Technology, Patiala**
 
 # 🎓 CampusConnect: Academic & Social Networking Platform
 ### *Role-Aware Closed Campus Community, Course & Batch Hubs, and Agentic AI Moderation Platform*
 
 <div class="badges" markdown>
-[![Prototype Status](https://img.shields.io/badge/Prototype-v0.3%20Active-brightgreen?style=flat-square)](#interactive-prototype-demonstration)
-[![Frontend](https://img.shields.io/badge/Frontend-Next.js%2016%20%2F%20TailwindCSS-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![Backend](https://img.shields.io/badge/Backend-Node.js%20%2F%20Express-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Release Status](https://img.shields.io/badge/Status-v1.0%20Delivered-brightgreen?style=flat-square)](#interactive-platform-demonstration)
+[![Live App](https://img.shields.io/badge/Live%20Demo-Railway-7C3AED?style=flat-square&logo=railway&logoColor=white)](https://ucs503p-202627odd-campusconnect-production.up.railway.app)
+[![Frontend](https://img.shields.io/badge/Frontend-Next.js%2016%20%2F%20TailwindCSS%20v4-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Backend](https://img.shields.io/badge/Backend-Next.js%20API%20%2F%20Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Database](https://img.shields.io/badge/Database-Neon%20PostgreSQL-00E599?style=flat-square&logo=postgresql&logoColor=white)](https://neon.tech/)
 [![ORM](https://img.shields.io/badge/ORM-Prisma%207-2D3748?style=flat-square&logo=prisma&logoColor=white)](https://prisma.io/)
 [![Real--Time](https://img.shields.io/badge/Real--Time-Socket.io-010101?style=flat-square&logo=socketdotio&logoColor=white)](https://socket.io/)
-[![AI Moderation](https://img.shields.io/badge/AI%20Engine-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+[![AI Moderation](https://img.shields.io/badge/AI%20Engine-Google%20Gemini%202.5%20Flash-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect)
 </div>
 
@@ -39,12 +40,14 @@ In modern higher education institutions, academic communication is deeply fragme
 !!! abstract "The Campus Communication Fragmentation Problem"
     There is a critical disconnect between **official institutional communication channels** and **dynamic peer collaboration**. Students miss critical deadline announcements amidst noisy social chats, faculty lack structured batch broadcasting channels, and unmoderated campus forums risk academic integrity violations.
 
-**CampusConnect** bridges this gap through a unified, role-aware academic social networking platform:
-1. **Strict Role-Based Access Control (RBAC):** Verified institutional identity segregation for **Students**, **Faculty / Teachers**, and **Administrators**.
-2. **Structured Course & Batch Hubs:** Centralized repositories for lecture slides, syllabi, assignment briefs, and focused discussion threads.
-3. **Unified Academic Calendar:** Synchronized schedule tracking lectures, lab submissions, and examination dates with automated alerts.
-4. **Low-Latency Real-Time Messaging:** Direct 1-on-1 chats and group channels powered by persistent WebSocket connections.
-5. **Agentic AI Campus Moderation:** Automated sentiment, toxic language, and institutional compliance enforcement driven by Google Gemini AI.
+**CampusConnect** bridges this gap through a unified, role-aware academic social networking platform (Phases 0–10, all 8 deliverables implemented):
+
+1. **Strict Role-Based Access Control (RBAC):** Verified institutional identity segregation for **Students**, **Teachers / Faculty**, and **Administrators**, enforced via NextAuth.js JWT sessions and `src/proxy.ts` route guards.
+2. **Social Feed, Profiles & Friend Network:** Community-wide and group-scoped posts with image attachments, likes, comments, user reporting, personal profiles, and canonical bidirectional friendships with peer suggestions.
+3. **Structured Course & Batch Hubs:** Dedicated spaces (`SUBJECT`, `BATCH`, `LAB`, `CLUB`) with folder-organized course materials, in-browser PDF previews, and member role management.
+4. **Unified Academic Schedule Board:** Interactive Month, Week, and Agenda calendar consolidating group lectures, exams, and assignment deadlines with private student reminders and automated `NEW_EVENT` notifications.
+5. **Low-Latency Real-Time Messaging:** 1-on-1 direct messaging, typing indicators, read receipts, image attachments, and live notification bell powered by a custom HTTP + Socket.io server (`code/server.ts`).
+6. **Admin Control Panel & Agentic AI Moderation:** Platform analytics, debounced user directory with self-lockout protection, cohort invite tokens, human/AI moderation review queue, and dynamic Google Gemini (`gemini-2.5-flash`) moderation with `STRICT` / `MODERATE` / `LENIENT` sensitivity controls and regex fallback.
 
 ---
 
@@ -56,37 +59,37 @@ In modern higher education institutions, academic communication is deeply fragme
 
     ---
 
-    Provides cryptographically signed JWT sessions and granular role guards distinguishing **Students**, **Faculty**, and **Administrators**. Enforces access control at both the edge middleware and database levels.
+    Cryptographically signed NextAuth.js JWT sessions, invite-token onboarding (`/join/[token]`), and granular role guards distinguishing **Students**, **Teachers**, and **Administrators** in `src/proxy.ts` and `/api/admin/*`.
 
 -   :material-book-education: **Course & Batch Knowledge Repositories**
 
     ---
 
-    Dedicated academic spaces categorized by semester, subject, and lab batch. Allows faculty to upload verified notes, slide decks, and syllabi while preventing spam and unauthorized uploads.
+    Dedicated academic groups categorized by subject, batch, lab, and club. Supports folder organization, Cloudinary asset uploads, search/filtering, and in-browser PDF previews (`PdfViewerModal`).
 
 -   :material-calendar-clock: **Academic Schedule & Event Board**
 
     ---
 
-    Centralized interactive calendar consolidating university lectures, assignment deadlines, and exam timetables with automated browser push and socket notifications.
+    Centralized interactive calendar (Month / Week / Agenda) consolidating lectures, assignment deadlines, exams, and personal reminders with automated group-member `NEW_EVENT` notifications.
 
--   :material-message-text-fast: **Real-Time Direct & Batch Messaging**
+-   :material-message-text-fast: **Real-Time Direct Messaging**
 
     ---
 
-    Persistent, low-latency communication engine powered by Socket.io, featuring instant message delivery, live typing presence, unread counters, and online status beacons.
+    Persistent WebSocket communication powered by Socket.io (`code/server.ts`), featuring instant 1-on-1 delivery, live typing presence, read receipts (`CheckCheck`), image lightboxes, and unread inbox counts.
 
 -   :material-shield-account: **Agentic AI Content Moderation (Gemini)**
 
     ---
 
-    Autonomous content filter inspecting posts and comments for hate speech, harassment, and policy violations with automated flagging into an administrative review queue.
+    Autonomous pre-commit screening (`gemini-2.5-flash` + regex fallback) inspecting posts and comments across `STRICT`, `MODERATE`, and `LENIENT` tiers, auto-hiding violations, queuing `ModerationReport` entries, and notifying admins.
 
--   :material-database-lock: **High-Availability PostgreSQL & Cloud Storage**
+-   :material-database-lock: **PostgreSQL, Cloud CDN & CI/CD**
 
     ---
 
-    Managed relational storage on Neon Cloud PostgreSQL paired with Prisma 7 ORM for connection pooling, type safety, and Cloudinary CDN for academic asset hosting.
+    Neon Cloud PostgreSQL paired with Prisma 7 (`@prisma/adapter-pg`, 18 models & 7 enums), Cloudinary CDN storage, GitHub Actions CI (`ci.yml`), and App Router skeleton loaders & error boundaries.
 
 </div>
 
@@ -94,68 +97,65 @@ In modern higher education institutions, academic communication is deeply fragme
 
 ## 🏗️ System Architecture & Layered Decomposition
 
-CampusConnect decouples presentation, business orchestration, real-time events, and AI moderation across 4 modular layers:
+CampusConnect decouples presentation, API orchestration, real-time WebSockets, and AI moderation across 4 modular layers inside [`code/`](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/tree/master/code):
 
 <div class="grid cards" markdown>
 
--   :material-monitor-dashboard: **Presentation & Dashboard Layer (Next.js / Tailwind CSS)**
+-   :material-monitor-dashboard: **Presentation & Dashboard Layer (Next.js 16 / Tailwind CSS v4)**
 
     ---
 
-    - Server-Side Rendered (SSR) interactive student dashboards and batch hubs.
-    - Mobile-first responsive UI built with Tailwind CSS v4 and accessible Radix UI primitives.
-    - Client-side real-time state hooks for messaging and toast notifications.
-    - Role-conditional administrative moderation and user management console.
+    - App Router pages with dark/light themes, mobile bottom bar, and slide-over mobile drawer (`TopNav.tsx`).
+    - Reusable skeleton loaders (`Skeleton.tsx`), `loading.tsx` segments, `error.tsx`, `global-error.tsx`, and `not-found.tsx`.
+    - Accessible Radix UI primitives (`dialog`, `dropdown-menu`, `avatar`, `toast`) and Lucide icons.
 
--   :material-server-network: **Application & API Gateway (Next.js App Router & Server Actions)**
-
-    ---
-
-    - RESTful endpoints and type-safe Server Actions with strict Zod validation.
-    - JWT-based authentication and session verification via NextAuth.js.
-    - Rate-limiting middleware protecting against brute-force attacks and abuse.
-    - Cloudinary asset upload management and secure file delivery pipeline.
-
--   :material-message-processing: **Real-Time WebSocket Engine (Node.js / Socket.io)**
+-   :material-server-network: **Application & API Gateway (Next.js App Router APIs)**
 
     ---
 
-    - Bi-directional event-driven architecture handling 1-on-1 and room-based group chats.
-    - Heartbeat mechanisms for accurate user presence tracking and online beacons.
-    - Ephemeral message receipt acknowledgments and typing indicator events.
+    - RESTful route handlers under `/api/*` with Zod schema validation and Prisma 7 transactions.
+    - NextAuth.js v4 credentials authentication, bcryptjs hashing, and `src/proxy.ts` RBAC enforcement.
+    - Cloudinary upload pipeline (`/api/upload`) and admin governance APIs (`/api/admin/*`).
+
+-   :material-message-processing: **Real-Time WebSocket Engine (`code/server.ts` / Socket.io)**
+
+    ---
+
+    - Custom Node HTTP + Socket.io server co-hosting Next.js and WebSockets on a single origin (`npm run dev:socket` / `npm run start:socket`).
+    - Targeted `user:<id>` and sorted `chat:<userA>:<userB>` rooms for messages, typing presence, and notifications.
 
 -   :material-robot: **Agentic AI Moderation Engine (Google Gemini 2.5 Flash)**
 
     ---
 
-    - Automated pre-publication and post-publication content analysis.
-    - Multi-class toxicity classification and institutional policy verification.
-    - Automated incident triage: auto-flagging, shadow-hiding, and escalation to Admin Queue.
+    - Runtime `SystemSetting` lookup for global toggle and `STRICT` / `MODERATE` / `LENIENT` prompts.
+    - Structured JSON classification (`HATE_SPEECH`, `HARASSMENT`, `EXPLICIT`, `ACADEMIC_DISHONESTY`, `SCAM`) with deterministic rule-based fallback.
+    - Automated quarantine, `ModerationReport` creation, and `Promise.allSettled` admin notification fan-out.
 
 </div>
 
 ---
 
-## 📊 Engineering Benchmarks & Verification Metrics
+## 📊 Engineering Verification & Quality Gates
 
-CampusConnect has been benchmarked against target academic performance criteria:
+CampusConnect has been verified across automated phase scripts, static checks, and structured QA test cases:
 
-| Evaluation Metric | Target Engineering Specification | Achieved Prototype Benchmark | Verification Scope |
-| :--- | :--- | :--- | :--- |
-| **SSR Initial Page Load** | ≤ 1.5 s | **0.82 – 1.2 s** | Cold cache Next.js App Router rendering |
-| **WebSocket Message Round-Trip** | ≤ 100 ms | **38 – 72 ms** | Socket.io event emission and client receipt |
-| **Database Query Latency** | ≤ 50 ms | **18 – 35 ms** | Neon Cloud PostgreSQL pooled connection via Prisma |
-| **AI Moderation Pipeline Latency** | ≤ 2.0 s | **1.1 – 1.6 s** | Google Gemini API analysis and classification |
-| **RBAC Route Guard Overhead** | ≤ 15 ms | **4 – 9 ms** | Edge middleware session token verification |
-| **End-to-End Type Safety** | 100% Strict | **100% Type-Safe** | TypeScript 5.x compiler verification with zero `any` |
+| Verification Gate | Scope Covered | Result / Artifact |
+| :--- | :--- | :--- |
+| **TypeScript Static Check** | Strict compiler check across all pages, components, and API routes (`npx tsc --noEmit`) | **0 Errors** |
+| **ESLint Code Quality Gate** | Next.js & TypeScript lint verification (`npm run lint`) | **0 Errors** |
+| **GitHub Actions CI Pipeline** | Automated `npm ci`, `prisma generate`, `tsc`, `lint`, and `next build` on push/PR | [`.github/workflows/ci.yml`](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/.github/workflows/ci.yml) |
+| **Phase Integration Scripts** | DB, Auth, Cloudinary, Gemini, Groups/Materials, Schedule, Messaging, Admin & AI tests | [`code/scripts/verify-*.ts`](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/tree/master/code/scripts) |
+| **QA & Functional Test Cases** | Positive, negative, and boundary test execution log across deliverables | [`Test_Case.xlsx`](Test_Case.xlsx) |
 
 ---
 
-## 🚀 Interactive Prototype Demonstration
+## 🚀 Interactive Platform Demonstration
 
-The CampusConnect prototype (v0.3) is fully functional and executable locally.
+- **Live Hosted Application (Railway):** [https://ucs503p-202627odd-campusconnect-production.up.railway.app](https://ucs503p-202627odd-campusconnect-production.up.railway.app)
+- **Deployment Guide:** [`code/DEPLOYMENT.md`](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/code/DEPLOYMENT.md)
 
-### 1. Running the Full-Stack Application
+### 1. Running the Full-Stack Application Locally
 
 ```bash
 # 1. Clone the repository
@@ -175,51 +175,76 @@ npx prisma migrate dev --name init
 # 5. Seed default test accounts & batch data
 npx tsx prisma/seed.ts
 
-# 6. Start the development server
-npm run dev
+# 6. Start the Next.js + Socket.io development server
+npm run dev:socket
 ```
 
 Open your browser and navigate to: **`http://localhost:3000`**
 
 ### 2. Live Evaluation Demonstration Scenarios
 
-CampusConnect includes preconfigured seed data for instant evaluation across 4 distinct institutional scenarios:
+CampusConnect includes preconfigured seed data (`prisma/seed.ts`) across all three user roles:
 
 === "🎓 Scenario 1: Verified Student Workflow"
-    * **Test Target:** Student Account (`alex@campus.edu` / `Password123!`)
-    * **Platform Actions:** Browses campus feed, accesses CSE Sophomore batch hub, downloads verified lecture notes, checks assignment deadlines on the Academic Calendar, and sends direct messages to peers.
-    * **System Verification:** Confirms read-only access to faculty materials, strict room isolation in batch discussions, and instant WebSocket receipt of schedule updates.
+    * **Test Target:** Student Account (`alex@campus.edu` / `Password123!` or `priya@campus.edu` / `Password123!`)
+    * **Platform Actions:** Browses `/feed`, joins CSE Batch 2024 group, previews PDFs in `/materials`, tracks deadlines on `/schedule`, and sends real-time DMs in `/messages`.
+    * **System Verification:** Confirms RBAC restriction on `/admin` (redirects to `/feed`), strict group membership checks, and live WebSocket message delivery.
 
 === "👨‍🏫 Scenario 2: Faculty Course Hub & Dispatch"
     * **Test Target:** Faculty Account (`teacher@campus.edu` / `Password123!`)
-    * **Platform Actions:** Creates a new course channel (`UCS503 - Software Engineering`), uploads syllabus and lecture slide PDFs, and publishes an upcoming Lab Submission deadline.
-    * **System Verification:** Verified role elevated permissions, Cloudinary asset ingestion, and automatic schedule broadcast dispatched to enrolled student feeds.
+    * **Platform Actions:** Creates a course/subject group (`/groups`), uploads syllabus/lecture slides (`/groups/[id]/materials`), and schedules lectures or exams (`/groups/[id]/schedule`).
+    * **System Verification:** Elevated `TEACHER` permissions, Cloudinary ingestion, and automatic `NEW_EVENT` notifications dispatched to enrolled group members.
 
 === "🛡️ Scenario 3: Agentic AI Policy Moderation"
-    * **Test Target:** Simulated Non-Compliant Community Post
-    * **Platform Actions:** User attempts to publish abusive, toxic, or academically dishonest content on the public campus board.
-    * **System Verification:** Google Gemini API analyzes message payload in real-time, categorizes violation severity, suppresses public rendering, and escalates incident with snippet context to the Admin Moderation Queue.
+    * **Test Target:** Simulated Non-Compliant Post or Comment
+    * **Platform Actions:** User submits abusive, harassing, or academically dishonest content on `/feed`.
+    * **System Verification:** Google Gemini `gemini-2.5-flash` analyzes payload against the active `SystemSetting.aiSensitivity`, quarantines the post (`isFlagged: true, isHidden: true`), queues a `ModerationReport`, and alerts all admins.
 
 === "⚙️ Scenario 4: Administrator Governance Console"
     * **Test Target:** Admin Account (`admin@campus.edu` / `Password123!`)
-    * **Platform Actions:** Inspects institutional analytics dashboard, audits system logs, reviews flagged AI moderation incidents, and manages user role approvals.
-    * **System Verification:** Complete administrative override, user ban/suspend capabilities, and policy parameter tuning with zero latency.
+    * **Platform Actions:** Inspects `/admin` telemetry, manages users (`/admin/users`), resolves flagged posts (`/admin/moderation`), tunes AI sensitivity, and issues invite links (`/admin/settings`).
+    * **System Verification:** Self-lockout guard prevents self-suspension/demotion/deletion, and atomic Prisma transactions keep report and post states synchronized.
 
 ---
 
 ## 📐 Formal Software Engineering & Architectural Deliverables
 
-All system modeling diagrams and project reports adhere to publication and academic submission standards:
+All academic reports, system modeling diagrams, schedules, and QA artifacts are published and linked below:
 
-| Deliverable | Description | Format & Access Link |
+### Reports, Presentations, Schedule & Test Cases
+
+| Deliverable | Description | Access Link |
 | :--- | :--- | :--- |
-| **Project Proposal Report** | Formal LaTeX project proposal document detailing problem formulation, scope, and technical roadmap | [:material-file-pdf-box: View Proposal PDF](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/project-proposal/campus%20connect%20proposal.pdf) |
-| **Mid-Semester Prototype Report** | Comprehensive LaTeX academic evaluation report with architecture specs and benchmark tables | [:material-file-pdf-box: View Prototype Report PDF](CampusConnect_Report_Prototype.pdf) |
-| **Entity-Relationship (ER) Diagram** | Relational entity modeling with primary/foreign keys, cardinality, and constraints | [:material-file-pdf-box: View ER Diagram PDF](Diagrams/CampusConnect_ERDiagram.pdf) |
-| **UML Activity & Swimlane Diagram** | Multi-partition workflow (`Student`, `Faculty`, `Admin`, `AI Engine`) with concurrency forks | [:material-file-pdf-box: View Activity Diagram PDF](Diagrams/CampusConnect_ActivityDiagram.pdf) |
-| **3-Level Data Flow Diagrams (DFDs)** | Complete Level 0 Context, Level 1 Decomposition, and Level 2 Subsystem flows | [:material-file-pdf-box: View DFD PDF](Diagrams/DataflowDiagram.pdf) |
-| **UML Use Case Diagram** | Comprehensive actor modeling, system boundaries, `<<include>>` and `<<extend>>` relationships | [:material-file-pdf-box: View Use Case PDF](Diagrams/UseCaseDiagram.pdf) |
-| **Master Gantt Chart & Schedule** | Milestone and sprint schedule with dynamic task dependencies | [:material-file-excel: View Excel Gantt](campus_connect-gantt-chart_ms.xlsx) |
+| **Final Project Report (PDF / LaTeX)** | Complete end-semester report covering Phases 0–10, architecture, diagrams, test cases, and RBAC audit | [:material-file-pdf-box: View Final Report PDF](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/project-report-final/CampusConnect_Final_Report.pdf) • [TeX](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/project-report-final/CampusConnect_Final_Report.tex) |
+| **Final Presentation Deck** | End-semester project defense presentation slides | [:material-file-pdf-box: View Final Presentation PDF](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/project-report-final/CampusConnect_Final_Presentation.pdf) |
+| **Mid-Semester Prototype Report** | Prototype-stage LaTeX evaluation report (Phases 0–5) | [:material-file-pdf-box: View Prototype Report PDF](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/project-report-prototype-stage/CampusConnect_Report_Prototype.pdf) |
+| **Prototype Presentation Deck** | Mid-semester prototype demonstration slides | [:material-file-powerpoint: Download PPTX](CampusConnect-PrototypeReport.pptx) |
+| **Project Proposal Report** | Formal LaTeX project proposal detailing problem formulation, modules, and roadmap | [:material-file-pdf-box: View Proposal PDF](https://github.com/aayush-10k/ucs503p-202627odd-CampusConnect/blob/master/project-proposal/campus%20connect%20proposal.pdf) |
+| **Master Gantt Chart & Schedule** | Complete Phase 0–10 task schedule, ownership, and completion tracking | [:material-file-pdf-box: View Gantt PDF](campus_connect-gantt-chart_ms.pdf) • [:material-file-excel: Excel (.xlsx)](campus_connect-gantt-chart_ms.xlsx) |
+| **QA Test Cases Workbook** | Designated functional, negative, and boundary test cases across deliverables | [:material-file-excel: Download Test Cases (.xlsx)](Test_Case.xlsx) |
+
+### System Modeling & UML Diagrams
+
+| Diagram | Coverage | Format |
+| :--- | :--- | :--- |
+| **UML Use Case Diagram** | System boundary, actors (`Student`, `Teacher`, `Admin`, `AI Agent`), `<<include>>` & `<<extend>>` flows | [:material-file-pdf-box: UseCaseDiagram.pdf](Diagrams/UseCaseDiagram.pdf) |
+| **UML Class Diagram** | Domain entities, service relationships, and controller boundaries | [:material-file-pdf-box: Class_diagram.pdf](Diagrams/Class_diagram.pdf) |
+| **Entity-Relationship (ER) Diagram** | Relational schema modeling, primary/foreign keys, and cardinalities | [:material-file-pdf-box: CampusConnect_ERDiagram.pdf](Diagrams/CampusConnect_ERDiagram.pdf) |
+| **3-Level Data Flow Diagrams (DFDs)** | Level 0 Context, Level 1 System Decomposition, and Level 2 Subsystem flows | [:material-file-pdf-box: DataflowDiagram.pdf](Diagrams/DataflowDiagram.pdf) |
+| **UML Activity Diagram** | Multi-swimlane workflow across user roles and AI moderation pipeline | [:material-file-pdf-box: CampusConnect_ActivityDiagram.pdf](Diagrams/CampusConnect_ActivityDiagram.pdf) |
+| **UML Sequence Diagram** | Chronological request/response and WebSocket/AI moderation lifecycles | [:material-file-pdf-box: Sequence_diagram.pdf](Diagrams/Sequence_diagram.pdf) |
+| **UML Collaboration Diagram** | Object-interaction topology across frontend, APIs, Prisma, and external services | [:material-file-pdf-box: Collaboration_diagram.pdf](Diagrams/Collaboration_diagram.pdf) |
+| **UML Deployment Diagram** | Runtime nodes: Client Browser, Next.js + Socket.io Server, Neon DB, Cloudinary & Gemini | [:material-file-pdf-box: Deployment_diagram.pdf](Diagrams/Deployment_diagram.pdf) |
+
+---
+
+## 📓 Team Sprint Journals (Weeks 1–5)
+
+Weekly engineering ticket resolutions, debugging logs, and verification notes for each team member:
+
+- **Aayushmaan Singh Meyan (`1024240142`):** [Journal Index](journals/1024240142-aayushmaan/index.md) — [W1](journals/1024240142-aayushmaan/w1-ticket-resolution.md) • [W2](journals/1024240142-aayushmaan/w2-ticket-resolution.md) • [W3](journals/1024240142-aayushmaan/w3-ticket-resolution.md) • [W4](journals/1024240142-aayushmaan/w4-ticket-resolution.md) • [W5](journals/1024240142-aayushmaan/w5-ticket-resolution.md)
+- **Divyansh Jasrotia (`1024240008`):** [Journal Index](journals/1024240008-divyansh/index.md) — [W1](journals/1024240008-divyansh/w1-ticket-resolution.md) • [W2](journals/1024240008-divyansh/w2-ticket-resolution.md) • [W3](journals/1024240008-divyansh/w3-ticket-resolution.md) • [W4](journals/1024240008-divyansh/w4-ticket-resolution.md) • [W5](journals/1024240008-divyansh/w5-ticket-resolution.md)
+- **Prakhar Saxena (`1024240019`):** [Journal Index](journals/1024240019-prakhar/index.md) — [W1](journals/1024240019-prakhar/w1-ticket-resolution.md) • [W2](journals/1024240019-prakhar/w2-ticket-resolution.md) • [W3](journals/1024240019-prakhar/w3-ticket-resolution.md) • [W4](journals/1024240019-prakhar/w4-ticket-resolution.md) • [W5](journals/1024240019-prakhar/w5-ticket-resolution.md)
 
 ---
 
@@ -227,11 +252,11 @@ All system modeling diagrams and project reports adhere to publication and acade
 
 | Phase | Milestone / Engineering Objectives | Timeline | Status |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Inception** | Project Ideation, Requirement Gathering, Tech Stack Definition, Repository & Git Pipeline Setup | Aug 03 – Aug 23, 2026 | **Completed** |
-| **Phase 2: Requirements & Modeling** | LaTeX Proposal Document, UML Use Case Model, 3-Level DFDs, ER Diagram, Master Gantt Chart | Aug 24 – Sep 06, 2026 | **Completed** |
-| **Phase 3: Prototype & Evaluation** | Full-Stack Prototype Implementation (v0.3), Real-Time Chat, Gemini AI Moderation, Evaluation Deck | Sep 07 – Sep 20, 2026 | **Completed** |
-| **Phase 4: Advanced Capabilities** | Multi-Media Cloudinary Integration, End-to-End Notification System, Admin Panel, Dynamic AI Safety | Sep 21 – Oct 25, 2026 | **Completed** |
-| **Phase 5: Final Delivery** | Responsive Polish, Skeletons & Error Boundaries, CI/CD Workflow, Production Readiness, Final Report | Oct 26 – Nov 25, 2026 | **In Progress** |
+| **Phase 1: Inception (Phases 0–1)** | Project Scaffold, Design Tokens, Prisma 7 Relational Schema & Neon DB Seed | Aug 03 – Sep 01, 2026 | **Completed** |
+| **Phase 2: Requirements & Modeling** | LaTeX Proposal, UML Diagrams (Use Case, Class, Activity, Sequence, Collaboration, Deployment), DFDs & ER | Aug 24 – Sep 06, 2026 | **Completed** |
+| **Phase 3: Prototype & Core Social (Phases 2–5)** | Core Libs, NextAuth RBAC & Invite Links, Profiles, Friends, AI-Moderated Feed, Groups & Materials Hub | Sep 07 – Sep 20, 2026 | **Completed** |
+| **Phase 4: Real-Time, Governance & AI (Phases 6–9)** | Academic Schedule Board, Socket.io Direct Messaging, Admin Panel & Dynamic Gemini AI Moderation | Sep 21 – Oct 29, 2026 | **Completed** |
+| **Phase 5: Final Delivery (Phase 10)** | Responsive Polish, Skeletons & Error Boundaries, CI/CD, Railway Deployment, Test Cases, W5 Journals & Final Report | Nov 19 – Nov 29, 2026 | **Completed** |
 
 ---
 

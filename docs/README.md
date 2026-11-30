@@ -69,19 +69,21 @@ graph TD
 
 ## 4. Software Engineering Artifacts
 
-### 4.1 UML Diagrams
-- **Use Case Diagram:** [View Full Diagram](UML/UseCaseDiagram.png)
+### 4.1 UML & System Modeling Diagrams
+- **Use Case Diagram:** [UseCaseDiagram.pdf](Diagrams/UseCaseDiagram.pdf)
+- **Class Diagram:** [Class_diagram.pdf](Diagrams/Class_diagram.pdf)
+- **ER Diagram:** [CampusConnect_ERDiagram.pdf](Diagrams/CampusConnect_ERDiagram.pdf)
+- **Data Flow Diagrams (DFDs):** [DataflowDiagram.pdf](Diagrams/DataflowDiagram.pdf)
+- **Activity Diagram:** [CampusConnect_ActivityDiagram.pdf](Diagrams/CampusConnect_ActivityDiagram.pdf)
+- **Sequence Diagram:** [Sequence_diagram.pdf](Diagrams/Sequence_diagram.pdf)
+- **Collaboration Diagram:** [Collaboration_diagram.pdf](Diagrams/Collaboration_diagram.pdf)
+- **Deployment Diagram:** [Deployment_diagram.pdf](Diagrams/Deployment_diagram.pdf)
 
-### 4.2 Data Flow Diagrams (DFDs)
-- **Level 0 (Context Diagram):** [View Level 0 DFD](DFD/Level%200/lvl0.png)
-- **Level 1 (System Decomposition):** [View Level 1 DFD](DFD/Level%201/lvl1.png)
-- **Level 2 (Detailed Functional Decomposition):**
-  - [Subsystem 2.4 — Materials & Course Hub](DFD/Level%202/lvl2.4.png)
-  - [Subsystem 2.7 — Real-Time Messaging](DFD/Level%202/lvl2.7.png)
-  - [Subsystem 2.8 — Admin Control & Moderation](DFD/Level%202/lvl2.8.png)
-
-### 4.3 Project Schedule & Milestones
-- **Gantt Chart:** [Download Excel Plan](simple-gantt-chart_ms.xlsx)
+### 4.2 Reports, Schedule & QA Test Cases
+- **Final Project Report:** [CampusConnect_Final_Report.pdf](../project-report-final/CampusConnect_Final_Report.pdf)
+- **Final Presentation:** [CampusConnect_Final_Presentation.pdf](../project-report-final/CampusConnect_Final_Presentation.pdf)
+- **Gantt Chart:** [Excel Plan](campus_connect-gantt-chart_ms.xlsx) • [PDF](campus_connect-gantt-chart_ms.pdf)
+- **QA Test Cases:** [Test_Case.xlsx](Test_Case.xlsx)
 
 ---
 
@@ -116,8 +118,8 @@ npx prisma migrate dev --name init
 # 5. Seed default test accounts & batch data
 npx tsx prisma/seed.ts
 
-# 6. Start the development server
-npm run dev
+# 6. Start the Next.js + Socket.io development server
+npm run dev:socket
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
